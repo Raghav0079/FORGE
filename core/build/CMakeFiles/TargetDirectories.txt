@@ -1,0 +1,3 @@
+C:/Users/Raghav/OneDrive/Desktop/Projects/FORGE/core/build/CMakeFiles/forge_core.dir
+C:/Users/Raghav/OneDrive/Desktop/Projects/FORGE/core/build/CMakeFiles/edit_cache.dir
+C:/Users/Raghav/OneDrive/Desktop/Projects/FORGE/core/build/CMakeFiles/rebuild_cache.dir

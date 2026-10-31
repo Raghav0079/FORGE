@@ -2,6 +2,7 @@ package com.forge.backend.service;
 
 import com.forge.backend.dto.TaskCreateDTO;
 import com.forge.backend.dto.TaskExecutionResponseDTO;
+import com.forge.backend.integration.CppTaskCompletedEvent;
 import com.forge.backend.dto.TaskResponseDTO;
 import com.forge.backend.model.SchedulingAlgorithm;
 
@@ -68,6 +69,9 @@ public interface TaskService {
      * Valid from: RUNNING.
      */
     TaskResponseDTO completeTask(UUID taskId);
+
+    /** Persist a completion reported by the native C++ scheduler. */
+    TaskResponseDTO completeTaskFromCpp(CppTaskCompletedEvent event);
 
     /**
      * Mark a RUNNING task as FAILED with an error message.

@@ -38,6 +38,10 @@ server:
 # FORGE custom configuration
 # -----------------------------------------------------------------------
 forge:
+  cpp:
+    host: localhost
+    port: 9090
+    reconnect-delay-ms: 2000
   worker:
     heartbeat:
       # Maximum age (seconds) of a heartbeat before the worker is marked OFFLINE.

@@ -5,6 +5,8 @@ import com.forge.backend.dto.TaskExecutionResponseDTO;
 import com.forge.backend.dto.TaskResponseDTO;
 import com.forge.backend.exception.InvalidStateTransitionException;
 import com.forge.backend.exception.ResourceNotFoundException;
+import com.forge.backend.integration.CppSchedulerClient;
+import com.forge.backend.integration.CppTaskCompletedEvent;
 import com.forge.backend.model.*;
 import com.forge.backend.repository.TaskExecutionRepository;
 import com.forge.backend.repository.TaskRepository;
@@ -56,6 +58,7 @@ public class TaskServiceImpl implements TaskService {
     private final WorkerRepository workerRepository;
     private final SchedulerManager schedulerManager;
     private final WorkerService workerService;
+    private final CppSchedulerClient cppSchedulerClient;
 
     // -----------------------------------------------------------------------
     // Submission
@@ -125,6 +128,7 @@ public class TaskServiceImpl implements TaskService {
         task.setStatus(TaskStatus.QUEUED);
         Task saved = taskRepository.save(task);
         log.info("Task [{}] advanced to QUEUED.", taskId);
+        cppSchedulerClient.submit(saved);
         return mapToDTO(saved);
     }
 
@@ -134,7 +138,7 @@ public class TaskServiceImpl implements TaskService {
         Task task = findTaskOrThrow(taskId);
         assertTransitionAllowed(task, TaskStatus.QUEUED, TaskStatus.RUNNING);
 
-        Worker worker = workerRepository.findById(workerId)
+        workerRepository.findById(workerId)
                 .orElseThrow(() -> new ResourceNotFoundException("Worker", workerId));
 
         // Create audit record
@@ -170,6 +174,38 @@ public class TaskServiceImpl implements TaskService {
         task.setStatus(TaskStatus.COMPLETED);
         Task saved = taskRepository.save(task);
         log.info("Task [{}] COMPLETED.", taskId);
+        return mapToDTO(saved);
+    }
+
+    @Override
+    @Transactional
+    public TaskResponseDTO completeTaskFromCpp(CppTaskCompletedEvent event) {
+        Task task = findTaskOrThrow(event.taskId());
+        if (task.getStatus() == TaskStatus.COMPLETED) {
+            return mapToDTO(task);
+        }
+        if (task.getStatus() != TaskStatus.QUEUED && task.getStatus() != TaskStatus.RUNNING) {
+            throw new InvalidStateTransitionException(event.taskId(), task.getStatus(), TaskStatus.COMPLETED);
+        }
+
+        TaskExecution execution = taskExecutionRepository.findByTaskId(task.getId()).stream()
+                .filter(item -> item.getStatus() == TaskStatus.RUNNING)
+                .max(java.util.Comparator.comparing(TaskExecution::getStartedAt))
+                .orElseGet(() -> TaskExecution.builder()
+                        .task(task)
+                        .status(TaskStatus.RUNNING)
+                        .build());
+        execution.setStartedAt(event.startTime());
+        execution.setFinishedAt(event.endTime());
+        execution.setDurationMs(event.durationMs());
+        execution.setWaitingTimeMs(event.waitingTimeMs());
+        execution.setTurnaroundTimeMs(event.turnaroundTimeMs());
+        execution.setStatus(TaskStatus.COMPLETED);
+        taskExecutionRepository.save(execution);
+
+        task.setStatus(TaskStatus.COMPLETED);
+        Task saved = taskRepository.save(task);
+        log.info("Task [{}] COMPLETED by C++ scheduler.", event.taskId());
         return mapToDTO(saved);
     }
 
