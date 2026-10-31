@@ -68,15 +68,11 @@ try {
     $psqlAvailable = [bool](Get-Command psql -ErrorAction SilentlyContinue)
     $databaseAccessible = $false
     if ($postgres -and $psqlAvailable) {
-        $oldPassword = $env:PGPASSWORD
         if (-not $env:PGPASSWORD) {
             Write-Host "[WARN] Set PGPASSWORD to check database credentials." -ForegroundColor Yellow
-        }
-        try {
-            & psql -w -h localhost -U postgres -d forge_db -c "SELECT 1;" *> $null
+        } else {
+            $null = & psql -w -h localhost -U postgres -d forge_db -c "SELECT 1;" 2>&1
             $databaseAccessible = ($LASTEXITCODE -eq 0)
-        } finally {
-            $env:PGPASSWORD = $oldPassword
         }
     }
     Write-Check "PostgreSQL listening" $postgres
