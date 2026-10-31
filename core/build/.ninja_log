@@ -4,3 +4,6 @@
 28	4985	8151482044721881	CMakeFiles/forge_core.dir/src/worker_manager.cpp.obj	a3a9c5996e5d390a
 38	12716	8151482044821951	CMakeFiles/forge_core.dir/src/socket_server.cpp.obj	76c52caddc09ea2d
 12719	13260	8151482171640716	forge_core.exe	feed52c871104af8
+10	1625	8151484105838804	CMakeFiles/forge_core.dir/src/main.cpp.obj	d48c2ceda42173a3
+19	5700	8151484105928608	CMakeFiles/forge_core.dir/src/socket_server.cpp.obj	76c52caddc09ea2d
+5713	6157	8151484162859968	forge_core.exe	feed52c871104af8
