@@ -290,3 +290,467 @@ Hibernate:
 2026-10-31T16:59:38.199+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
 2026-10-31T16:59:40.204+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
 2026-10-31T16:59:42.220+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T16:59:44.236+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T16:59:46.238+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T16:59:48.244+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T16:59:50.267+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T16:59:52.290+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T16:59:54.322+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T16:59:56.744+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T16:59:58.766+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:00.794+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:02.824+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:04.831+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+Hibernate: 
+    select
+        w1_0.id,
+        w1_0.created_at,
+        w1_0.last_heartbeat_at,
+        w1_0.name,
+        w1_0.status,
+        w1_0.updated_at 
+    from
+        workers w1_0
+2026-10-31T17:00:06.849+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:08.878+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:10.895+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:12.916+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:14.946+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:16.956+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:19.249+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:21.270+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:23.305+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:25.323+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:27.353+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:29.973+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:32.794+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:34.812+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:36.834+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:38.863+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:40.881+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:42.890+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:44.912+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:46.916+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:48.928+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:50.944+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:52.972+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:54.999+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:57.023+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:00:59.050+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:01.056+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:03.104+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:05.130+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+Hibernate: 
+    select
+        w1_0.id,
+        w1_0.created_at,
+        w1_0.last_heartbeat_at,
+        w1_0.name,
+        w1_0.status,
+        w1_0.updated_at 
+    from
+        workers w1_0
+2026-10-31T17:01:07.154+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:09.266+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:11.288+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:13.307+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:15.330+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:17.343+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:19.372+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:21.388+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:23.482+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:25.503+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:27.519+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:29.527+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:31.551+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:33.570+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:35.826+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:37.882+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:39.897+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:41.911+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:43.929+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:45.955+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:47.993+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:50.027+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:52.063+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:54.099+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:56.103+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:01:58.135+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:00.162+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:02.187+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:04.207+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:06.225+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+Hibernate: 
+    select
+        w1_0.id,
+        w1_0.created_at,
+        w1_0.last_heartbeat_at,
+        w1_0.name,
+        w1_0.status,
+        w1_0.updated_at 
+    from
+        workers w1_0
+2026-10-31T17:02:08.254+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:10.338+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:12.374+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:14.391+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:16.410+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:18.431+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:20.449+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:22.480+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:24.506+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:26.532+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:28.551+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:30.580+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:32.617+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:34.649+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:36.668+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:38.691+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:40.731+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:42.749+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:44.834+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:46.847+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:48.863+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:50.890+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:52.911+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:54.938+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:56.954+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:02:58.980+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:01.001+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:03.023+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:05.041+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+Hibernate: 
+    select
+        w1_0.id,
+        w1_0.created_at,
+        w1_0.last_heartbeat_at,
+        w1_0.name,
+        w1_0.status,
+        w1_0.updated_at 
+    from
+        workers w1_0
+2026-10-31T17:03:07.065+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:09.098+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:11.207+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:13.228+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:15.272+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:17.332+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:19.352+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:21.367+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:23.649+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:25.684+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:27.698+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:29.727+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:31.756+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:33.775+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:35.804+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:37.822+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:39.845+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:41.870+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:43.895+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:45.906+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:47.933+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:49.960+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:51.987+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:54.011+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:56.031+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:03:58.058+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:00.074+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:02.081+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:04.096+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:06.112+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+Hibernate: 
+    select
+        w1_0.id,
+        w1_0.created_at,
+        w1_0.last_heartbeat_at,
+        w1_0.name,
+        w1_0.status,
+        w1_0.updated_at 
+    from
+        workers w1_0
+2026-10-31T17:04:08.142+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:10.170+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:12.197+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:14.225+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:16.254+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:18.280+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:20.306+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:22.327+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:24.354+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:26.380+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:28.405+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:30.518+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:32.548+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:34.562+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:36.583+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:38.615+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:40.627+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:42.649+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T17:04:44.304+05:30  INFO 3100 --- [forge-backend] [   File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 5 class path changes (4 additions, 0 deletions, 1 modification)
+2026-10-31T17:04:44.312+05:30  INFO 3100 --- [forge-backend] [       Thread-1] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-10-31T17:04:44.576+05:30  INFO 3100 --- [forge-backend] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-10-31T17:04:44.595+05:30  INFO 3100 --- [forge-backend] [       Thread-1] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-10-31T17:04:44.602+05:30  INFO 3100 --- [forge-backend] [       Thread-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-31T17:04:44.617+05:30  INFO 3100 --- [forge-backend] [       Thread-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-10-31T17:04:44.718+05:30  INFO 3100 --- [forge-backend] [  restartedMain] com.forge.backend.BackendApplication     : Starting BackendApplication using Java 17.0.18 with PID 3100 (C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\target\classes started by Raghav in C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend)
+2026-10-31T17:04:44.719+05:30 DEBUG 3100 --- [forge-backend] [  restartedMain] com.forge.backend.BackendApplication     : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-10-31T17:04:44.720+05:30  INFO 3100 --- [forge-backend] [  restartedMain] com.forge.backend.BackendApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-10-31T17:04:44.991+05:30  INFO 3100 --- [forge-backend] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-31T17:04:45.009+05:30  INFO 3100 --- [forge-backend] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 17 ms. Found 5 JPA repository interfaces.
+2026-10-31T17:04:45.125+05:30  INFO 3100 --- [forge-backend] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-10-31T17:04:45.126+05:30  INFO 3100 --- [forge-backend] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-10-31T17:04:45.127+05:30  INFO 3100 --- [forge-backend] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-10-31T17:04:45.158+05:30  INFO 3100 --- [forge-backend] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 436 ms
+2026-10-31T17:04:45.205+05:30 ERROR 3100 --- [forge-backend] [  restartedMain] t.s.DeferredServletContainerInitializers : Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'jwtAuthenticationFilter' defined in file [C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\target\classes\com\forge\backend\security\JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtTokenProvider': Lookup method resolution failed
+2026-10-31T17:04:45.207+05:30  INFO 3100 --- [forge-backend] [  restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-10-31T17:04:45.212+05:30  WARN 3100 --- [forge-backend] [  restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+2026-10-31T17:04:45.219+05:30  INFO 3100 --- [forge-backend] [  restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-10-31T17:04:45.238+05:30 ERROR 3100 --- [forge-backend] [  restartedMain] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.context.ApplicationContextException: Unable to start web server
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:167) ~[spring-boot-web-server-4.1.1.jar:4.1.1]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:615) ~[spring-context-7.0.9.jar:7.0.9]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.1.1.jar:4.1.1]
+	at com.forge.backend.BackendApplication.main(BackendApplication.java:10) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52) ~[spring-boot-devtools-4.1.1.jar:4.1.1]
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
+	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:150) ~[spring-boot-tomcat-4.1.1.jar:4.1.1]
+	at org.springframework.boot.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:110) ~[spring-boot-tomcat-4.1.1.jar:4.1.1]
+	at org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:429) ~[spring-boot-tomcat-4.1.1.jar:4.1.1]
+	at org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:167) ~[spring-boot-tomcat-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:190) ~[spring-boot-web-server-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:164) ~[spring-boot-web-server-4.1.1.jar:4.1.1]
+	... 13 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jwtAuthenticationFilter' defined in file [C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\target\classes\com\forge\backend\security\JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtTokenProvider': Lookup method resolution failed
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:240) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1380) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1219) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:231) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:185) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:180) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:165) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:97) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.context.servlet.WebApplicationContextInitializer.initialize(WebApplicationContextInitializer.java:53) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.tomcat.servlet.DeferredServletContainerInitializers.onStartup(DeferredServletContainerInitializers.java:55) ~[spring-boot-tomcat-4.1.1.jar:4.1.1]
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4573) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1204) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1200) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264) ~[na:na]
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:92) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145) ~[na:na]
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:732) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:794) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1204) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1200) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264) ~[na:na]
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:92) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145) ~[na:na]
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:732) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:201) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:433) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:871) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:452) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:131) ~[spring-boot-tomcat-4.1.1.jar:4.1.1]
+	... 18 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jwtTokenProvider': Lookup method resolution failed
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:482) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.determineCandidateConstructors(AutowiredAnnotationBeanPostProcessor.java:352) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineConstructorsFromBeanPostProcessors(AbstractAutowireCapableBeanFactory.java:1319) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1216) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:229) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1769) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1658) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-7.0.9.jar:7.0.9]
+	... 58 common frames omitted
+Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.forge.backend.security.JwtTokenProvider] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@3bff4430]
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483) ~[spring-core-7.0.9.jar:7.0.9]
+	at org.springframework.util.ReflectionUtils.doWithLocalMethods(ReflectionUtils.java:320) ~[spring-core-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:460) ~[spring-beans-7.0.9.jar:7.0.9]
+	... 72 common frames omitted
+Caused by: java.lang.NoClassDefFoundError: Claims
+	at java.base/java.lang.Class.getDeclaredMethods0(Native Method) ~[na:na]
+	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3404) ~[na:na]
+	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2506) ~[na:na]
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465) ~[spring-core-7.0.9.jar:7.0.9]
+	... 74 common frames omitted
+Caused by: java.lang.ClassNotFoundException: Claims
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641) ~[na:na]
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188) ~[na:na]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525) ~[na:na]
+	at java.base/java.lang.Class.forName0(Native Method) ~[na:na]
+	at java.base/java.lang.Class.forName(Class.java:469) ~[na:na]
+	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:123) ~[spring-boot-devtools-4.1.1.jar:4.1.1]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525) ~[na:na]
+	... 78 common frames omitted
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-10-31T17:04:49.932+05:30  INFO 3100 --- [forge-backend] [  restartedMain] com.forge.backend.BackendApplication     : Starting BackendApplication using Java 17.0.18 with PID 3100 (C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\target\classes started by Raghav in C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend)
+2026-10-31T17:04:49.934+05:30  INFO 3100 --- [forge-backend] [  restartedMain] com.forge.backend.BackendApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-10-31T17:04:50.541+05:30  INFO 3100 --- [forge-backend] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-31T17:04:50.617+05:30  INFO 3100 --- [forge-backend] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 60 ms. Found 5 JPA repository interfaces.
+2026-10-31T17:04:50.740+05:30  INFO 3100 --- [forge-backend] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-10-31T17:04:50.753+05:30  INFO 3100 --- [forge-backend] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-10-31T17:04:50.753+05:30  INFO 3100 --- [forge-backend] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-10-31T17:04:50.768+05:30  INFO 3100 --- [forge-backend] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 830 ms
+2026-10-31T17:04:50.788+05:30 ERROR 3100 --- [forge-backend] [  restartedMain] t.s.DeferredServletContainerInitializers : Error starting Tomcat context. Exception: org.springframework.beans.factory.UnsatisfiedDependencyException. Message: Error creating bean with name 'jwtAuthenticationFilter' defined in file [C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\target\classes\com\forge\backend\security\JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtTokenProvider': Lookup method resolution failed
+2026-10-31T17:04:50.789+05:30  INFO 3100 --- [forge-backend] [  restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-10-31T17:04:50.791+05:30  WARN 3100 --- [forge-backend] [  restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Unable to start web server
+2026-10-31T17:04:50.793+05:30  INFO 3100 --- [forge-backend] [  restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-10-31T17:04:50.795+05:30 ERROR 3100 --- [forge-backend] [  restartedMain] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.context.ApplicationContextException: Unable to start web server
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:167) ~[spring-boot-web-server-4.1.1.jar:4.1.1]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:615) ~[spring-context-7.0.9.jar:7.0.9]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.1.1.jar:4.1.1]
+	at com.forge.backend.BackendApplication.main(BackendApplication.java:10) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52) ~[spring-boot-devtools-4.1.1.jar:4.1.1]
+Caused by: org.springframework.boot.web.server.WebServerException: Unable to start embedded Tomcat
+	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:150) ~[spring-boot-tomcat-4.1.1.jar:4.1.1]
+	at org.springframework.boot.tomcat.TomcatWebServer.<init>(TomcatWebServer.java:110) ~[spring-boot-tomcat-4.1.1.jar:4.1.1]
+	at org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.getTomcatWebServer(TomcatServletWebServerFactory.java:429) ~[spring-boot-tomcat-4.1.1.jar:4.1.1]
+	at org.springframework.boot.tomcat.servlet.TomcatServletWebServerFactory.getWebServer(TomcatServletWebServerFactory.java:167) ~[spring-boot-tomcat-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.createWebServer(ServletWebServerApplicationContext.java:190) ~[spring-boot-web-server-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.onRefresh(ServletWebServerApplicationContext.java:164) ~[spring-boot-web-server-4.1.1.jar:4.1.1]
+	... 13 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jwtAuthenticationFilter' defined in file [C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\target\classes\com\forge\backend\security\JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'jwtTokenProvider': Lookup method resolution failed
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:240) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1380) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1219) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.getOrderedBeansOfType(ServletContextInitializerBeans.java:231) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:185) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAsRegistrationBean(ServletContextInitializerBeans.java:180) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.addAdaptableBeans(ServletContextInitializerBeans.java:165) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.servlet.ServletContextInitializerBeans.<init>(ServletContextInitializerBeans.java:97) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.web.context.servlet.WebApplicationContextInitializer.initialize(WebApplicationContextInitializer.java:53) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.tomcat.servlet.DeferredServletContainerInitializers.onStartup(DeferredServletContainerInitializers.java:55) ~[spring-boot-tomcat-4.1.1.jar:4.1.1]
+	at org.apache.catalina.core.StandardContext.startInternal(StandardContext.java:4573) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1204) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1200) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264) ~[na:na]
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:92) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145) ~[na:na]
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:732) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardHost.startInternal(StandardHost.java:794) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1204) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ContainerBase$StartChild.call(ContainerBase.java:1200) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264) ~[na:na]
+	at org.apache.tomcat.util.threads.InlineExecutorService.execute(InlineExecutorService.java:92) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.util.concurrent.AbstractExecutorService.submit(AbstractExecutorService.java:145) ~[na:na]
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:732) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:201) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:433) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:871) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:452) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:131) ~[spring-boot-tomcat-4.1.1.jar:4.1.1]
+	... 18 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jwtTokenProvider': Lookup method resolution failed
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:482) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.determineCandidateConstructors(AutowiredAnnotationBeanPostProcessor.java:352) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineConstructorsFromBeanPostProcessors(AbstractAutowireCapableBeanFactory.java:1319) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1216) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:565) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:229) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1769) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1658) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-7.0.9.jar:7.0.9]
+	... 58 common frames omitted
+Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.forge.backend.security.JwtTokenProvider] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@3cd4253e]
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483) ~[spring-core-7.0.9.jar:7.0.9]
+	at org.springframework.util.ReflectionUtils.doWithLocalMethods(ReflectionUtils.java:320) ~[spring-core-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:460) ~[spring-beans-7.0.9.jar:7.0.9]
+	... 72 common frames omitted
+Caused by: java.lang.NoClassDefFoundError: io/jsonwebtoken/JwtException
+	at java.base/java.lang.Class.getDeclaredMethods0(Native Method) ~[na:na]
+	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3404) ~[na:na]
+	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2506) ~[na:na]
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465) ~[spring-core-7.0.9.jar:7.0.9]
+	... 74 common frames omitted
+Caused by: java.lang.ClassNotFoundException: io.jsonwebtoken.JwtException
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641) ~[na:na]
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188) ~[na:na]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525) ~[na:na]
+	at java.base/java.lang.Class.forName0(Native Method) ~[na:na]
+	at java.base/java.lang.Class.forName(Class.java:469) ~[na:na]
+	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:123) ~[spring-boot-devtools-4.1.1.jar:4.1.1]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525) ~[na:na]
+	... 78 common frames omitted
+

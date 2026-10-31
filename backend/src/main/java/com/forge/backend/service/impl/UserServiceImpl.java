@@ -6,6 +6,7 @@ import com.forge.backend.model.User;
 import com.forge.backend.repository.UserRepository;
 import com.forge.backend.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -14,9 +15,7 @@ import java.util.UUID;
 /**
  * Concrete implementation of UserService.
  *
- * NOTE: Password hashing is intentionally left as a plain assignment here
- * because the Security subsystem (Scala module) is not yet integrated.
- * Replace this with a proper PasswordEncoder once the security layer is wired.
+ * Passwords are always stored as BCrypt hashes and never as raw credentials.
  */
 @Service
 @RequiredArgsConstructor
@@ -24,6 +23,7 @@ import java.util.UUID;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     @Transactional
@@ -38,9 +38,8 @@ public class UserServiceImpl implements UserService {
         User user = new User();
         user.setUsername(createDTO.username());
         user.setEmail(createDTO.email());
-        // TODO: replace with PasswordEncoder.encode() once security module is integrated
-        user.setPasswordHash(createDTO.password());
-        user.setRole(createDTO.role() != null ? createDTO.role() : "USER");
+        user.setPasswordHash(passwordEncoder.encode(createDTO.password()));
+        user.setRole(normalizeRole(createDTO.role()));
 
         User saved = userRepository.save(user);
         return toResponse(saved);
@@ -73,5 +72,13 @@ public class UserServiceImpl implements UserService {
                 user.getCreatedAt(),
                 user.getUpdatedAt()
         );
+    }
+
+    private String normalizeRole(String role) {
+        if (role == null || role.isBlank()) {
+            return "ROLE_USER";
+        }
+        String normalized = role.toUpperCase();
+        return normalized.startsWith("ROLE_") ? normalized : "ROLE_" + normalized;
     }
 }
