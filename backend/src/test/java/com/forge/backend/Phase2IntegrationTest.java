@@ -88,7 +88,7 @@ class Phase2IntegrationTest {
         assertTrue(taskRepository.existsById(task.id()));
 
         taskService.queueTask(task.id());
-        LocalDateTime start = LocalDateTime.now().minusMillis(10);
+        LocalDateTime start = LocalDateTime.now().minusNanos(10_000_000);
         LocalDateTime end = LocalDateTime.now();
         completionListener.onTaskCompleted(new CppTaskCompletedEvent(
                 task.id(), start, end, 10L, 3L, 13L));

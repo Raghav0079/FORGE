@@ -9,3 +9,5 @@
 2026.10.31 16:42:31 INFO  no build target found for C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\src\main\java\com\forge\backend\integration\CppTaskCompletionListener.java. Using fallback presentation compiler.
 2026.10.31 16:42:36 INFO  no build target found for C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\src\main\java\com\forge\backend\service\impl\TaskServiceImpl.java. Using fallback presentation compiler.
 2026.10.31 16:42:36 INFO  no build target found for C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\src\main\java\com\forge\backend\integration\CppSchedulerClient.java. Using fallback presentation compiler.
+2026.10.31 16:49:02 INFO  no build target found for C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\src\test\java\com\forge\backend\Phase2IntegrationTest.java. Using fallback presentation compiler.
+2026.10.31 16:49:07 INFO  no build target found for C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\src\test\java\com\forge\backend\Phase2IntegrationTest.java. Using fallback presentation compiler.
