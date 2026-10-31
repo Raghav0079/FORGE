@@ -66,7 +66,9 @@ try {
     $databaseAccessible = $false
     if ($postgres -and $psqlAvailable) {
         $oldPassword = $env:PGPASSWORD
-        if (-not $env:PGPASSWORD) { $env:PGPASSWORD = "rm#123456" }
+        if (-not $env:PGPASSWORD) {
+            Write-Host "[WARN] Set PGPASSWORD to check database credentials." -ForegroundColor Yellow
+        }
         try {
             & psql -h localhost -U postgres -d forge_db -c "SELECT 1;" *> $null
             $databaseAccessible = ($LASTEXITCODE -eq 0)
@@ -82,18 +84,20 @@ try {
     if (-not (Test-Path $corePath)) { $corePath = Join-Path $RepositoryRoot "core\build\Release\forge_core.exe" }
     if (-not (Test-Path $corePath)) { throw "Build forge_core.exe before running this script." }
     $coreLog = Join-Path $RepositoryRoot "core\build\system-test-core.log"
+    $coreErrorLog = Join-Path $RepositoryRoot "core\build\system-test-core-error.log"
     $core = Start-Process -FilePath $corePath -ArgumentList "$CorePort 4" `
         -WorkingDirectory (Split-Path $corePath) -RedirectStandardOutput $coreLog `
-        -RedirectStandardError $coreLog -PassThru -WindowStyle Hidden
+        -RedirectStandardError $coreErrorLog -PassThru -WindowStyle Hidden
     $processes += $core
     $coreReady = Wait-Port "localhost" $CorePort
     Write-Check "C++ core socket" $coreReady "port $CorePort"
     if (-not $coreReady) { throw "C++ core did not open its socket." }
 
     $backendLog = Join-Path $RepositoryRoot "backend\system-test-backend.log"
+    $backendErrorLog = Join-Path $RepositoryRoot "backend\system-test-backend-error.log"
     $backend = Start-Process -FilePath (Join-Path $RepositoryRoot "backend\mvnw.cmd") `
         -ArgumentList "spring-boot:run" -WorkingDirectory (Join-Path $RepositoryRoot "backend") `
-        -RedirectStandardOutput $backendLog -RedirectStandardError $backendLog `
+        -RedirectStandardOutput $backendLog -RedirectStandardError $backendErrorLog `
         -PassThru -WindowStyle Hidden
     $processes += $backend
     $health = $false

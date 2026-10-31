@@ -56,7 +56,7 @@ public class CppSchedulerClient {
     }
 
     @PostConstruct
-    void start() {
+    public void start() {
         running = true;
         connectionThread = new Thread(this::connectionLoop, "cpp-scheduler-client");
         connectionThread.setDaemon(true);
@@ -157,7 +157,7 @@ public class CppSchedulerClient {
     }
 
     @PreDestroy
-    void stop() {
+    public void stop() {
         running = false;
         Socket current = socket;
         if (current != null) {
