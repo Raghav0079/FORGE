@@ -1,0 +1,292 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< com.forge:backend >--------------------------
+[INFO] Building forge-backend 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:4.1.1:run (default-cli) > test-compile @ backend >>>
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ backend ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:4.1.1:run (default-cli) < test-compile @ backend <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:4.1.1:run (default-cli) @ backend ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-10-31T16:59:36.293+05:30  INFO 10336 --- [forge-backend] [  restartedMain] com.forge.backend.BackendApplication     : Starting BackendApplication using Java 17.0.18 with PID 10336 (C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\target\classes started by Raghav in C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend)
+2026-10-31T16:59:36.295+05:30 DEBUG 10336 --- [forge-backend] [  restartedMain] com.forge.backend.BackendApplication     : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-10-31T16:59:36.295+05:30  INFO 10336 --- [forge-backend] [  restartedMain] com.forge.backend.BackendApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-10-31T16:59:36.341+05:30  INFO 10336 --- [forge-backend] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-10-31T16:59:36.341+05:30  INFO 10336 --- [forge-backend] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-10-31T16:59:37.156+05:30  INFO 10336 --- [forge-backend] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-10-31T16:59:37.230+05:30  INFO 10336 --- [forge-backend] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 62 ms. Found 5 JPA repository interfaces.
+2026-10-31T16:59:37.925+05:30  INFO 10336 --- [forge-backend] [  restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-10-31T16:59:37.937+05:30  INFO 10336 --- [forge-backend] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-10-31T16:59:37.937+05:30  INFO 10336 --- [forge-backend] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-10-31T16:59:37.968+05:30  INFO 10336 --- [forge-backend] [  restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1625 ms
+2026-10-31T16:59:38.377+05:30  INFO 10336 --- [forge-backend] [  restartedMain] com.forge.backend.config.FlywayConfig    : FORGE Flyway: running repair() before migrate()
+2026-10-31T16:59:38.394+05:30  INFO 10336 --- [forge-backend] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-31T16:59:38.574+05:30  INFO 10336 --- [forge-backend] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@23004fe6
+2026-10-31T16:59:38.576+05:30  INFO 10336 --- [forge-backend] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-31T16:59:38.594+05:30  INFO 10336 --- [forge-backend] [  restartedMain] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/forge_db (PostgreSQL 17.5)
+2026-10-31T16:59:38.662+05:30  INFO 10336 --- [forge-backend] [  restartedMain] o.f.c.i.s.JdbcTableSchemaHistory         : Repair of failed migration in Schema History table "public"."flyway_schema_history" not necessary. No failed migration detected.
+2026-10-31T16:59:38.695+05:30  INFO 10336 --- [forge-backend] [  restartedMain] o.f.core.internal.command.DbRepair       : Successfully repaired schema history table "public"."flyway_schema_history" (execution time 00:00.058s).
+2026-10-31T16:59:38.769+05:30  INFO 10336 --- [forge-backend] [  restartedMain] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/forge_db (PostgreSQL 17.5)
+2026-10-31T16:59:38.787+05:30  INFO 10336 --- [forge-backend] [  restartedMain] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.006s)
+2026-10-31T16:59:38.798+05:30  INFO 10336 --- [forge-backend] [  restartedMain] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 4
+2026-10-31T16:59:38.798+05:30  WARN 10336 --- [forge-backend] [  restartedMain] o.f.core.internal.command.DbMigrate      : outOfOrder mode is active. Migration of schema "public" may not be reproducible.
+2026-10-31T16:59:38.801+05:30  INFO 10336 --- [forge-backend] [  restartedMain] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-10-31T16:59:38.849+05:30  INFO 10336 --- [forge-backend] [  restartedMain] com.forge.backend.config.FlywayConfig    : FORGE Flyway: AFTER_MIGRATE — verifying schema integrity
+2026-10-31T16:59:38.853+05:30 DEBUG 10336 --- [forge-backend] [  restartedMain] com.forge.backend.config.FlywayConfig    : DDL OK: ALTER TABLE workers ADD COLUMN IF NOT EXISTS last_heartbeat_at TIMESTAMPTZ
+2026-10-31T16:59:38.854+05:30 DEBUG 10336 --- [forge-backend] [  restartedMain] com.forge.backend.config.FlywayConfig    : DDL OK: ALTER TABLE task_executions ADD COLUMN IF NOT EXISTS waiting_time_ms BIGINT
+2026-10-31T16:59:38.854+05:30 DEBUG 10336 --- [forge-backend] [  restartedMain] com.forge.backend.config.FlywayConfig    : DDL OK: ALTER TABLE task_executions ADD COLUMN IF NOT EXISTS turnaround_time_ms BIGINT
+2026-10-31T16:59:38.855+05:30 DEBUG 10336 --- [forge-backend] [  restartedMain] com.forge.backend.config.FlywayConfig    : DDL OK: ALTER TABLE tasks ADD COLUMN IF NOT EXISTS payload TEXT
+2026-10-31T16:59:38.855+05:30  INFO 10336 --- [forge-backend] [  restartedMain] com.forge.backend.config.FlywayConfig    : FORGE Flyway: schema integrity check complete
+2026-10-31T16:59:38.933+05:30  INFO 10336 --- [forge-backend] [  restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-10-31T16:59:38.979+05:30  INFO 10336 --- [forge-backend] [  restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-10-31T16:59:39.388+05:30  INFO 10336 --- [forge-backend] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-10-31T16:59:39.508+05:30  INFO 10336 --- [forge-backend] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/forge_db]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 17.5
+	Default catalog/schema: forge_db/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-10-31T16:59:40.373+05:30  INFO 10336 --- [forge-backend] [  restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-10-31T16:59:40.408+05:30  INFO 10336 --- [forge-backend] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-10-31T16:59:40.479+05:30  INFO 10336 --- [forge-backend] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-10-31T16:59:40.742+05:30  INFO 10336 --- [forge-backend] [  restartedMain] c.f.backend.scheduler.SchedulerManager   : Registered scheduling strategy: FCFS
+2026-10-31T16:59:40.744+05:30  INFO 10336 --- [forge-backend] [  restartedMain] c.f.backend.scheduler.SchedulerManager   : Registered scheduling strategy: PRIORITY
+2026-10-31T16:59:40.744+05:30  INFO 10336 --- [forge-backend] [  restartedMain] c.f.backend.scheduler.SchedulerManager   : Registered scheduling strategy: ROUND_ROBIN
+2026-10-31T16:59:40.744+05:30  INFO 10336 --- [forge-backend] [  restartedMain] c.f.backend.scheduler.SchedulerManager   : Registered scheduling strategy: SJF
+2026-10-31T16:59:40.798+05:30  WARN 10336 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T16:59:40.897+05:30  WARN 10336 --- [forge-backend] [  restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-10-31T16:59:40.993+05:30  WARN 10336 --- [forge-backend] [  restartedMain] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: f0538a36-34df-4582-8778-adc5385b9279
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-10-31T16:59:41.008+05:30  INFO 10336 --- [forge-backend] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-10-31T16:59:41.769+05:30  INFO 10336 --- [forge-backend] [  restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-10-31T16:59:41.864+05:30  WARN 10336 --- [forge-backend] [  restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-10-31T16:59:41.868+05:30  INFO 10336 --- [forge-backend] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-10-31T16:59:41.872+05:30  INFO 10336 --- [forge-backend] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-10-31T16:59:41.887+05:30  INFO 10336 --- [forge-backend] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-10-31T16:59:41.908+05:30  INFO 10336 --- [forge-backend] [  restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-10-31T16:59:41.920+05:30 ERROR 10336 --- [forge-backend] [  restartedMain] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.560 s
+[INFO] Finished at: 2026-10-31T16:59:41+05:30
+[INFO] ------------------------------------------------------------------------
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Hibernate: 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    insert 
+    into
+        users
+        (created_at, email, password_hash, role, updated_at, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?)
+2026-10-31T16:59:37.861+05:30  INFO 3100 --- [forge-backend] [io-8080-exec-10] c.f.b.service.impl.TaskServiceImpl       : Task [0a886d4e-bc17-4466-8620-80fc7a87ee54] 'system health task' submitted with status CREATED.
+Hibernate: 
+    insert 
+    into
+        tasks
+        (arrival_time, created_at, description, execution_time, name, payload, priority, scheduling_algorithm, status, updated_at, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.arrival_time,
+        t1_0.created_at,
+        t1_0.description,
+        t1_0.execution_time,
+        t1_0.name,
+        t1_0.payload,
+        t1_0.priority,
+        t1_0.scheduling_algorithm,
+        t1_0.status,
+        t1_0.updated_at 
+    from
+        tasks t1_0 
+    where
+        t1_0.id=?
+2026-10-31T16:59:37.889+05:30  INFO 3100 --- [forge-backend] [nio-8080-exec-1] c.f.b.service.impl.TaskServiceImpl       : Task [0a886d4e-bc17-4466-8620-80fc7a87ee54] advanced to QUEUED.
+Hibernate: 
+    update
+        tasks 
+    set
+        arrival_time=?,
+        description=?,
+        execution_time=?,
+        name=?,
+        payload=?,
+        priority=?,
+        scheduling_algorithm=?,
+        status=?,
+        updated_at=? 
+    where
+        id=?
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.arrival_time,
+        t1_0.created_at,
+        t1_0.description,
+        t1_0.execution_time,
+        t1_0.name,
+        t1_0.payload,
+        t1_0.priority,
+        t1_0.scheduling_algorithm,
+        t1_0.status,
+        t1_0.updated_at 
+    from
+        tasks t1_0 
+    where
+        t1_0.id=?
+Hibernate: 
+    select
+        te1_0.id,
+        te1_0.created_at,
+        te1_0.duration_ms,
+        te1_0.error_message,
+        te1_0.finished_at,
+        te1_0.started_at,
+        te1_0.status,
+        te1_0.task_id,
+        te1_0.turnaround_time_ms,
+        te1_0.waiting_time_ms,
+        te1_0.worker_id 
+    from
+        task_executions te1_0 
+    where
+        te1_0.task_id=?
+2026-10-31T16:59:38.008+05:30  INFO 3100 --- [forge-backend] [cheduler-client] c.f.b.service.impl.TaskServiceImpl       : Task [0a886d4e-bc17-4466-8620-80fc7a87ee54] COMPLETED by C++ scheduler.
+Hibernate: 
+    insert 
+    into
+        task_executions
+        (created_at, duration_ms, error_message, finished_at, started_at, status, task_id, turnaround_time_ms, waiting_time_ms, worker_id, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        tasks 
+    set
+        arrival_time=?,
+        description=?,
+        execution_time=?,
+        name=?,
+        payload=?,
+        priority=?,
+        scheduling_algorithm=?,
+        status=?,
+        updated_at=? 
+    where
+        id=?
+Hibernate: 
+    select
+        t1_0.id,
+        t1_0.arrival_time,
+        t1_0.created_at,
+        t1_0.description,
+        t1_0.execution_time,
+        t1_0.name,
+        t1_0.payload,
+        t1_0.priority,
+        t1_0.scheduling_algorithm,
+        t1_0.status,
+        t1_0.updated_at 
+    from
+        tasks t1_0 
+    where
+        t1_0.id=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        tasks t1_0 
+    where
+        t1_0.id=?
+Hibernate: 
+    select
+        te1_0.id,
+        te1_0.created_at,
+        te1_0.duration_ms,
+        te1_0.error_message,
+        te1_0.finished_at,
+        te1_0.started_at,
+        te1_0.status,
+        te1_0.task_id,
+        te1_0.turnaround_time_ms,
+        te1_0.waiting_time_ms,
+        te1_0.worker_id 
+    from
+        task_executions te1_0 
+    where
+        te1_0.task_id=?
+2026-10-31T16:59:38.199+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T16:59:40.204+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
+2026-10-31T16:59:42.220+05:30  WARN 3100 --- [forge-backend] [cheduler-client] c.f.b.integration.CppSchedulerClient     : C++ scheduler unavailable at localhost:9090; retrying in 2000ms.
