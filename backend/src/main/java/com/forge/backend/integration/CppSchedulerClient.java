@@ -65,12 +65,23 @@ public class CppSchedulerClient {
 
     public void submit(Task task) {
         synchronized (connectionMonitor) {
-            pendingMessages.addLast(String.format(
+            String message = String.format(
                     "{\"type\":\"SUBMIT_TASK\",\"task_id\":\"%s\",\"priority\":%d,"
                             + "\"execution_time_ms\":%d,\"algorithm\":\"%s\",\"quantum_ms\":%d}\n",
                     task.getId(), task.getPriority(), task.getExecutionTime(),
-                    task.getSchedulingAlgorithm().name(), quantumMs));
-            connectionMonitor.notifyAll();
+                    task.getSchedulingAlgorithm().name(), quantumMs);
+            try {
+                if (writer != null) {
+                    writer.write(message);
+                    writer.flush();
+                } else {
+                    pendingMessages.addLast(message);
+                }
+            } catch (IOException exception) {
+                pendingMessages.addLast(message);
+                log.warn("C++ scheduler connection failed while submitting task [{}]; queued for retry.",
+                        task.getId(), exception);
+            }
         }
     }
 

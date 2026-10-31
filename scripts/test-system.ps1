@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$RepositoryRoot = (Split-Path -Parent $PSScriptRoot),
+    [string]$RepositoryRoot = "",
     [int]$BackendPort = 8080,
     [int]$CorePort = 9090,
     [int]$TimeoutSeconds = 60
@@ -58,6 +58,9 @@ function Stop-TestProcesses {
 }
 
 try {
+    if ([string]::IsNullOrWhiteSpace($RepositoryRoot)) {
+        $RepositoryRoot = Split-Path -Parent $PSScriptRoot
+    }
     Set-Location $RepositoryRoot
     Write-Host "FORGE end-to-end health check" -ForegroundColor Cyan
 
@@ -70,7 +73,7 @@ try {
             Write-Host "[WARN] Set PGPASSWORD to check database credentials." -ForegroundColor Yellow
         }
         try {
-            & psql -h localhost -U postgres -d forge_db -c "SELECT 1;" *> $null
+            & psql -w -h localhost -U postgres -d forge_db -c "SELECT 1;" *> $null
             $databaseAccessible = ($LASTEXITCODE -eq 0)
         } finally {
             $env:PGPASSWORD = $oldPassword
