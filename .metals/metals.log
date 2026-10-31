@@ -18,3 +18,6 @@ WARNING: Unmatched cancel notification for request id 1
 2026.10.31 16:51:33 INFO  no build target found for C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\src\test\java\com\forge\backend\Phase2IntegrationTest.java. Using fallback presentation compiler.
 2026.10.31 16:51:43 INFO  no build target found for C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\src\main\java\com\forge\backend\integration\CppSchedulerClient.java. Using fallback presentation compiler.
 2026.10.31 16:55:07 INFO  no build target found for C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\src\main\java\com\forge\backend\integration\CppSchedulerClient.java. Using fallback presentation compiler.
+2026.10.31 17:05:26 INFO  no build target found for C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\src\main\java\com\forge\backend\security\JwtTokenProvider.java. Using fallback presentation compiler.
+2026.10.31 17:05:26 INFO  no build target found for C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\src\main\java\com\forge\backend\security\JwtAuthenticationFilter.java. Using fallback presentation compiler.
+2026.10.31 17:05:37 INFO  no build target found for C:\Users\Raghav\OneDrive\Desktop\Projects\FORGE\backend\src\test\java\com\forge\backend\AuthIntegrationTest.java. Using fallback presentation compiler.

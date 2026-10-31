@@ -44,7 +44,15 @@ public class JwtTokenProvider {
 
     public boolean validateToken(String token) {
         try {
-            parseClaims(token);
+            Claims claims = parseClaims(token);
+            String subject = claims.getSubject();
+            String username = claims.get("username", String.class);
+            UUID.fromString(claims.get("userId", String.class));
+            if (subject == null || !subject.equals(username)
+                    || claims.get("roles", java.util.List.class) == null
+                    || claims.get("tokenType", String.class) == null) {
+                return false;
+            }
             return true;
         } catch (JwtException | IllegalArgumentException exception) {
             return false;
