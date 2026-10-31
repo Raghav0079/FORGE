@@ -26,6 +26,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                     FilterChain filterChain) throws ServletException, IOException {
         String token = resolveToken(request);
         if (token != null && tokenProvider.validateToken(token)
+                && !tokenProvider.isRefreshToken(token)
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
             try {
                 UserPrincipal principal = (UserPrincipal) userDetailsService

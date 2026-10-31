@@ -22,6 +22,6 @@ public record UserCreateDTO(
         @Size(min = 8, message = "Password must be at least 8 characters")
         String password,
 
-        // Optional: defaults to USER if omitted in service layer
+        // Optional: defaults to ROLE_USER if omitted in service layer
         String role
 ) {}
