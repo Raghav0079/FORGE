@@ -1,4 +1,4 @@
-FROM gcc:14-bookworm AS build
+FROM gcc:12-bookworm AS build
 RUN apt-get update \
     && apt-get install -y --no-install-recommends cmake \
     && rm -rf /var/lib/apt/lists/*
@@ -9,7 +9,7 @@ RUN cmake -S . -B /build -DCMAKE_BUILD_TYPE=Release \
 
 FROM debian:bookworm-slim
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends netcat-openbsd \
+    && apt-get install -y --no-install-recommends libstdc++6 netcat-openbsd \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /build/forge_core /usr/local/bin/forge_core
 EXPOSE 9090

@@ -1,0 +1,12 @@
+.git
+.idea
+.vscode
+.metals
+**/.metals
+**/node_modules
+**/dist
+**/target
+**/build
+**/*.log
+/model.py
+/train.py
