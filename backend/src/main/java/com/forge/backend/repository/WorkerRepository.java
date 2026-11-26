@@ -15,4 +15,6 @@ import java.util.UUID;
 public interface WorkerRepository extends JpaRepository<Worker, UUID> {
 
     List<Worker> findByStatus(WorkerStatus status);
+
+    long countByStatus(WorkerStatus status);
 }
