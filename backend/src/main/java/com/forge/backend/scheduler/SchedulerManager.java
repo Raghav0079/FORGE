@@ -59,10 +59,13 @@ public class SchedulerManager {
             List<Task> queue,
             Worker worker) {
 
-        SchedulerStrategy strategy = strategyMap.get(algorithm);
+        SchedulingAlgorithm selectedAlgorithm = algorithm == SchedulingAlgorithm.ADAPTIVE
+                ? chooseAdaptiveAlgorithm(queue)
+                : algorithm;
+        SchedulerStrategy strategy = strategyMap.get(selectedAlgorithm);
 
         if (strategy == null) {
-            log.warn("No strategy registered for algorithm [{}]. Falling back to FCFS.", algorithm);
+            log.warn("No strategy registered for algorithm [{}]. Falling back to FCFS.", selectedAlgorithm);
             strategy = strategyMap.get(SchedulingAlgorithm.FCFS);
         }
 
@@ -74,11 +77,39 @@ public class SchedulerManager {
         Optional<Task> selected = strategy.selectNextTask(queue, worker);
         selected.ifPresentOrElse(
                 t -> log.debug("Strategy [{}] selected task [{}] for worker [{}]",
-                        algorithm, t.getId(), worker.getId()),
+                        selectedAlgorithm, t.getId(), worker.getId()),
                 () -> log.debug("Strategy [{}] returned no task for worker [{}] (queue size: {})",
-                        algorithm, worker.getId(), queue.size())
+                        selectedAlgorithm, worker.getId(), queue.size())
         );
         return selected;
+    }
+
+    public SchedulingAlgorithm chooseAdaptiveAlgorithm(List<Task> queue) {
+        if (queue.size() >= 8) {
+            return SchedulingAlgorithm.ROUND_ROBIN;
+        }
+        if (queue.isEmpty()) {
+            return SchedulingAlgorithm.FCFS;
+        }
+
+        long minExecutionTime = queue.stream()
+                .mapToLong(task -> Math.max(1L, task.getExecutionTime()))
+                .min()
+                .orElse(1L);
+        long maxExecutionTime = queue.stream()
+                .mapToLong(task -> Math.max(1L, task.getExecutionTime()))
+                .max()
+                .orElse(1L);
+        int minPriority = queue.stream().mapToInt(Task::getPriority).min().orElse(5);
+        int maxPriority = queue.stream().mapToInt(Task::getPriority).max().orElse(5);
+
+        if ((double) maxExecutionTime / minExecutionTime >= 4.0) {
+            return SchedulingAlgorithm.SJF;
+        }
+        if ((long) maxPriority - minPriority >= 5) {
+            return SchedulingAlgorithm.PRIORITY;
+        }
+        return SchedulingAlgorithm.FCFS;
     }
 
     /**
