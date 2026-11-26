@@ -9,6 +9,8 @@ import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.util.List;
 import java.util.UUID;
@@ -78,9 +80,21 @@ public class TaskStorageEngine {
     public void indexTask(Task task) {
         ensureIndexInitialized();
         TaskResponseDTO snapshot = toResponse(task);
-        queryIndex.upsert(snapshot);
-        bufferPool.put(taskPageId(task.getId()), snapshot);
-        bufferPool.invalidate(executionPageId(task.getId()));
+        Runnable applyUpdate = () -> {
+            queryIndex.upsert(snapshot);
+            bufferPool.put(taskPageId(task.getId()), snapshot);
+            bufferPool.invalidate(executionPageId(task.getId()));
+        };
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    applyUpdate.run();
+                }
+            });
+        } else {
+            applyUpdate.run();
+        }
     }
 
     public void indexTasks(List<Task> tasks) {
