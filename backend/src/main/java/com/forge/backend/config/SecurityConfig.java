@@ -1,6 +1,10 @@
 package com.forge.backend.config;
 
 import com.forge.backend.security.JwtAuthenticationFilter;
+import com.forge.backend.security.RateLimitFilter;
+import com.forge.backend.security.RateLimitProperties;
+import com.forge.backend.security.TokenBucketRateLimiter;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -21,6 +25,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
+@EnableConfigurationProperties(RateLimitProperties.class)
 public class SecurityConfig {
 
     @Bean
@@ -37,7 +42,8 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
-            JwtAuthenticationFilter jwtAuthenticationFilter) throws Exception {
+            JwtAuthenticationFilter jwtAuthenticationFilter,
+            TokenBucketRateLimiter tokenBucketRateLimiter) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(
@@ -58,6 +64,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/workers/**").authenticated()
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
+        http.addFilterAfter(new RateLimitFilter(tokenBucketRateLimiter), JwtAuthenticationFilter.class);
         return http.build();
     }
 
