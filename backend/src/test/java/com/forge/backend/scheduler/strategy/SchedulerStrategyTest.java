@@ -5,6 +5,9 @@ import com.forge.backend.model.Task;
 import com.forge.backend.model.TaskStatus;
 import com.forge.backend.model.Worker;
 import com.forge.backend.model.WorkerStatus;
+import com.forge.backend.scheduler.strategy.MultilevelFeedbackQueueScheduler;
+import com.forge.backend.scheduler.strategy.MultilevelQueueScheduler;
+import com.forge.backend.scheduler.strategy.SRTFScheduler;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -245,6 +248,69 @@ class SchedulerStrategyTest {
         @DisplayName("reports correct algorithmType")
         void algorithmType() {
             assertThat(strategy.algorithmType()).isEqualTo(SchedulingAlgorithm.ROUND_ROBIN);
+        }
+    }
+
+    @Nested
+    @DisplayName("SRTFScheduler")
+    class SRTFTests {
+
+        private final SRTFScheduler strategy = new SRTFScheduler();
+
+        @Test
+        void selectsShortestAvailableBurst() {
+            Task longTask = task("Long", 5, 500, base);
+            Task shortTask = task("Short", 5, 20, base.plusSeconds(1));
+
+            assertThat(strategy.selectNextTask(List.of(longTask, shortTask), worker))
+                    .contains(shortTask);
+        }
+
+        @Test
+        void reportsCorrectAlgorithmType() {
+            assertThat(strategy.algorithmType()).isEqualTo(SchedulingAlgorithm.SRTF);
+        }
+    }
+
+    @Nested
+    @DisplayName("MultilevelQueueScheduler")
+    class MultilevelQueueTests {
+
+        private final MultilevelQueueScheduler strategy = new MultilevelQueueScheduler();
+
+        @Test
+        void selectsHighestPriorityQueueBeforeArrivalOrder() {
+            Task low = task("Low", 2, 20, base);
+            Task high = task("High", 9, 20, base.plusSeconds(1));
+
+            assertThat(strategy.selectNextTask(List.of(low, high), worker)).contains(high);
+        }
+
+        @Test
+        void reportsCorrectAlgorithmType() {
+            assertThat(strategy.algorithmType()).isEqualTo(SchedulingAlgorithm.MULTILEVEL_QUEUE);
+        }
+    }
+
+    @Nested
+    @DisplayName("MultilevelFeedbackQueueScheduler")
+    class MLFQTests {
+
+        private final MultilevelFeedbackQueueScheduler strategy = new MultilevelFeedbackQueueScheduler();
+
+        @Test
+        void promotesOlderLowerQueueTasksThroughAging() {
+            LocalDateTime now = LocalDateTime.now();
+            Task agedLow = task("Aged Low", 1, 100, now.minusSeconds(10));
+            Task newHigh = task("New High", 9, 100, now);
+
+            assertThat(strategy.selectNextTask(List.of(newHigh, agedLow), worker)).contains(agedLow);
+        }
+
+        @Test
+        void reportsCorrectAlgorithmType() {
+            assertThat(strategy.algorithmType())
+                    .isEqualTo(SchedulingAlgorithm.MULTILEVEL_FEEDBACK_QUEUE);
         }
     }
 }
