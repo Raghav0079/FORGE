@@ -10,6 +10,7 @@ import com.forge.backend.model.TaskExecution;
 import com.forge.backend.model.TaskStatus;
 import com.forge.backend.repository.TaskExecutionRepository;
 import com.forge.backend.repository.TaskRepository;
+import com.forge.backend.security.SecurityAuditClient;
 import com.forge.backend.service.TaskService;
 import com.forge.backend.service.UserService;
 import org.junit.jupiter.api.AfterEach;
@@ -20,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -35,6 +37,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.Mockito.verify;
 
 @SpringBootTest
 @ActiveProfiles("test")
@@ -54,6 +58,9 @@ class Phase2IntegrationTest {
 
     @Autowired
     private CppTaskCompletionListener completionListener;
+
+    @MockitoBean
+    private SecurityAuditClient securityAuditClient;
 
     @BeforeEach
     void clearData() {
@@ -86,6 +93,10 @@ class Phase2IntegrationTest {
         assertNotNull(task.id());
         assertEquals(TaskStatus.CREATED, task.status());
         assertTrue(taskRepository.existsById(task.id()));
+        verify(securityAuditClient).publish(argThat(event ->
+                event.eventType().equals("TASK_SUBMITTED")
+                        && event.details().get("taskId").equals(task.id().toString())
+                        && event.details().get("payload").equals("{}")));
 
         taskService.queueTask(task.id());
         LocalDateTime start = LocalDateTime.now().minusNanos(10_000_000);

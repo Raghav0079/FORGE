@@ -11,6 +11,8 @@ import com.forge.backend.model.*;
 import com.forge.backend.repository.TaskExecutionRepository;
 import com.forge.backend.repository.TaskRepository;
 import com.forge.backend.repository.WorkerRepository;
+import com.forge.backend.security.SecurityAuditClient;
+import com.forge.backend.security.SecurityAuditEvent;
 import com.forge.backend.scheduler.SchedulerManager;
 import com.forge.backend.service.TaskService;
 import com.forge.backend.service.WorkerService;
@@ -18,6 +20,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,6 +31,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -61,6 +66,7 @@ public class TaskServiceImpl implements TaskService {
     private final SchedulerManager schedulerManager;
     private final WorkerService workerService;
     private final CppSchedulerClient cppSchedulerClient;
+    private final SecurityAuditClient securityAuditClient;
 
     // -----------------------------------------------------------------------
     // Submission
@@ -81,6 +87,19 @@ public class TaskServiceImpl implements TaskService {
         // arrivalTime and timestamps are set by @PrePersist
         Task saved = taskRepository.save(task);
         log.info("Task [{}] '{}' submitted with status CREATED.", saved.getId(), saved.getName());
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String actor = authentication == null || !authentication.isAuthenticated()
+                ? "system"
+                : authentication.getName();
+        securityAuditClient.publish(new SecurityAuditEvent(
+                "TASK_SUBMITTED",
+                actor,
+                "",
+                "/api/tasks",
+                Map.of(
+                        "taskId", saved.getId().toString(),
+                        "name", saved.getName(),
+                        "payload", createDTO.payload() == null ? "" : createDTO.payload())));
         return mapToDTO(saved);
     }
 
