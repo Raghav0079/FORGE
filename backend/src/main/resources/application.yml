@@ -1,6 +1,10 @@
 spring:
   application:
     name: forge-backend
+  data:
+    redis:
+      repositories:
+        enabled: false
 
   datasource:
     url: jdbc:postgresql://localhost:5432/forge_db
@@ -47,6 +51,8 @@ management:
 # FORGE custom configuration
 # -----------------------------------------------------------------------
 forge:
+  cache:
+    type: ${FORGE_CACHE_TYPE:local}
   rate-limit:
     capacity: ${FORGE_RATE_LIMIT_CAPACITY:100}
     refill-tokens-per-second: ${FORGE_RATE_LIMIT_REFILL_TOKENS_PER_SECOND:10}

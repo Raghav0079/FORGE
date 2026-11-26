@@ -18,6 +18,18 @@ services:
       retries: 10
     restart: unless-stopped
 
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - forge-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
   core:
     build:
       context: .
@@ -42,6 +54,8 @@ services:
       FORGE_CPP_PORT: 9090
       FORGE_SECURITY_AUDIT_BASE_URL: http://security:8081
       FORGE_SECURITY_AUDIT_INTERNAL_KEY: ${FORGE_SECURITY_INTERNAL_KEY:-local-security-token}
+      FORGE_CACHE_TYPE: redis
+      FORGE_REDIS_HEALTH_ENABLED: "true"
       SERVER_FORWARD_HEADERS_STRATEGY: framework
     depends_on:
       postgres:
@@ -49,6 +63,8 @@ services:
       core:
         condition: service_healthy
       security:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/actuator/health"]
@@ -93,3 +109,4 @@ services:
 
 volumes:
   forge-postgres-data:
+  forge-redis-data:
