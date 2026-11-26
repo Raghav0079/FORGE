@@ -1,607 +1,229 @@
-# FORGE
+```markdown
+# FORGE — Distributed Systems & Custom Task Scheduling Platform
 
-### Federated Orchestration & Runtime Grid Engine
-
-> A self-built systems platform combining a custom C++ core, Java application layer, Scala security layer, database infrastructure, scheduling, concurrency, networking, caching, and DevOps.
-
----
-
-## 1. Overview
-
-**FORGE** is a long-term systems engineering project designed to build a complete computing platform from the ground up.
-
-The project combines concepts from:
-
-* Operating Systems
-* Database Systems
-* Distributed Systems
-* Computer Networks
-* Concurrency
-* Cybersecurity
-* Backend Engineering
-* System Design
-* DevOps
-
-The primary goal is to understand and implement the core mechanisms behind modern computing platforms rather than relying entirely on existing infrastructure.
-
-FORGE will progressively evolve from a local systems engine into a distributed, production-oriented platform.
+**FORGE** is a full-stack distributed systems engineering platform combining a native C++20 task scheduler, custom database storage and telemetry internals, a Scala security and threat-analysis service, a Java 17 / Spring Boot orchestration backend, PostgreSQL, Redis, and a React/TypeScript real-time dashboard[cite: 2].
 
 ---
 
-## 2. Core Vision
-
-The long-term architecture of FORGE is centered around four major components:
+## Architecture Overview
 
 ```text
-                    ┌──────────────────────┐
-                    │       FORGE          │
-                    │   Computing Platform │
-                    └──────────┬───────────┘
-                               │
-          ┌────────────────────┼────────────────────┐
-          │                    │                    │
-          ▼                    ▼                    ▼
-   ┌────────────┐       ┌────────────┐       ┌────────────┐
-   │ C++ Core   │       │ Java Layer │       │  Scala     │
-   │            │       │            │       │ Security   │
-   │ Storage    │       │ Backend    │       │            │
-   │ Scheduler  │       │ APIs       │       │ Auth       │
-   │ Runtime    │       │ Services   │       │ RBAC       │
-   │ Network    │       │ Workers    │       │ Policies   │
-   └────────────┘       └────────────┘       └────────────┘
-                               │
-                               ▼
-                       ┌─────────────┐
-                       │ DB Layer    │
-                       │ PostgreSQL  │
-                       │ / Others    │
-                       └─────────────┘
+                       ┌─────────────────────────┐
+                       │   React + TS Dashboard  │
+                       │      (frontend/)        │
+                       └────────────┬────────────┘
+                                    │ HTTP / REST + JWT
+                                    ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    Spring Boot Backend (backend/)                       │
+│  • Stateless JWT Auth & RBAC       • Token Bucket Rate Limiter          │
+│  • Adaptive Scheduler Manager      • Read-Through Cache (Redis/Local)   │
+│  • Custom Storage Internals (LRU Buffer Pool & B-Tree/Hash Index)       │
+└───┬───────────────────────────────┬─────────────────────────────────┬───┘
+    │ TCP Socket IPC (Port 9090)    │ Internal Audit Events           │ JDBC / JPA / Flyway
+    ▼                               ▼                                 ▼
+┌───────────────────────┐   ┌───────────────────────┐   ┌─────────────────────────┐
+│   C++20 Core Engine   │   │ Scala Security Service│   │ PostgreSQL & Redis      │
+│       (core/)         │   │     (security/)       │   │                         │
+│ • Thread Pool         │   │ • Threat Detection    │   │ • UUID Relational Schema│
+│ • FCFS / SJF / RR     │   │ • Anomaly & DoS Audit │   │ • Distributed Cache     │
+│ • Priority / SRTF     │   │ • Security Event Logs │   │ • Atomic Rate Buckets   │
+│ • MLQ / MLFQ          │   └───────────────────────┘   └─────────────────────────┘
+└───────────────────────┘
+
 ```
 
 ---
 
-## 3. Main Objectives
+## Core Modules & Tech Stack
 
-FORGE will progressively implement:
+| Layer | Directory | Technologies | Key Responsibilities |
+| --- | --- | --- | --- |
+| **Systems Core** | `core/` | C++20, CMake, CTest | Multi-threaded worker pool, thread-safe task queue, TCP socket server (`9090`), and low-level implementations of **FCFS**, **SJF**, **Priority**, **Round-Robin**, **SRTF**, **MLQ**, and **MLFQ**.
 
-### Custom Database Engine
+ |
+| **Application Backend** | `backend/` | Java 17, Spring Boot, Maven | REST APIs, task lifecycle orchestration (`CREATED` → `QUEUED` → `RUNNING` → `COMPLETED`), adaptive policy selection, live C++ benchmarking, and worker heartbeat fault recovery.
 
-PostgreSQL remains FORGE's durable database. The Java backend's `com.forge.backend.storage` package demonstrates an in-memory LRU page buffer, priority-tree/status-hash task indexes, and query/transaction telemetry; it is not a separate persistent database engine.
+ |
+| **Storage & Telemetry** | `backend/.../storage` | Java 17, Micrometer | Page-based **LRU Buffer Pool Manager**, custom **B-Tree / Hash Index** for priority/status lookups, and query/connection latency telemetry.
 
-Planned concepts:
+ |
+| **Security Layer** | `security/` | Scala 3, sbt | Real-time threat and anomaly detection (brute-force login bursts, rate-limit abuse, payload auditing) and persistent security event logging.
 
-* Persistent storage
-* Pages and blocks
-* Buffer management
-* Indexing
-* B+ Trees
-* Query execution
-* Transactions
-* Concurrency control
-* Write-Ahead Logging
-* Crash recovery
+ |
+| **Persistence & Cache** | `backend/.../db` | PostgreSQL, Flyway, Redis | Versioned `UUID` database migrations (`V1`–`V5`), distributed read-through caching, and atomic Redis/local Token Bucket rate limiting.
 
----
+ |
+| **Web Dashboard** | `frontend/` | React, TypeScript, Tailwind | Live worker and queue monitor, task submission, real-time execution visualizer, benchmark comparison charts, security alerts, and DB telemetry.
 
-### Custom Scheduler
+ |
+| **Infrastructure** | Root & `.github/` | Docker, Docker Compose, GitHub Actions | Multi-stage builds, automated health checks, and continuous integration across all four languages.
 
-A scheduling engine capable of managing concurrent jobs.
-
-Planned algorithms:
-
-* FCFS
-* SJF
-* Round Robin
-* Priority Scheduling
-* Multilevel Queue
-* Multilevel Feedback Queue
-
-The scheduler will eventually consider system conditions such as:
-
-* CPU utilization
-* Queue length
-* Concurrency
-* Job priority
-* Estimated execution time
-* Deadlines
-* Worker availability
+ |
 
 ---
 
-### Concurrent Runtime
-
-The platform will contain its own runtime for executing jobs across worker processes/threads.
-
-Planned capabilities:
-
-* Worker pools
-* Task queues
-* Thread management
-* Synchronization
-* Backpressure
-* Job retries
-* Timeouts
-* Failure detection
-* Worker health monitoring
-
----
-
-### Custom Cache
-
-A caching subsystem will eventually support:
-
-* LRU
-* LFU
-* FIFO
-* TTL
-* Eviction policies
-* Cache invalidation
-* Memory limits
-
----
-
-### Rate Limiting
-
-The platform will implement its own rate-limiting mechanisms.
-
-Planned algorithms include:
-
-* Fixed Window
-* Sliding Window
-* Token Bucket
-* Leaky Bucket
-
-Rate limiting will eventually operate at different levels such as:
-
-* User
-* IP
-* API
-* Service
-
----
-
-### Networking
-
-The C++ core will eventually provide low-level networking capabilities.
-
-Planned components:
-
-* TCP communication
-* Connection management
-* Request framing
-* Serialization
-* Heartbeats
-* Timeouts
-* Retry mechanisms
-* Internal service communication
-* Custom internal protocol
-
----
-
-### Security
-
-Security will be implemented as a dedicated subsystem using Scala.
-
-Planned capabilities:
-
-* Authentication
-* Authorization
-* RBAC
-* API keys
-* Token validation
-* Password hashing
-* Security policies
-* Audit logging
-* Security event handling
-
----
-
-## 4. Technology Stack
-
-### Core Architecture
-
-**C++**
-
-Responsible for performance-critical and systems-level components.
-
-Planned responsibilities:
-
-* Storage engine
-* Database engine
-* Scheduler
-* Concurrency
-* Worker runtime
-* Cache
-* Networking primitives
-
----
-
-### Backend
-
-**Java 17**
-
-Responsible for application-level orchestration and services.
-
-Planned responsibilities:
-
-* Backend APIs
-* API gateway
-* Service orchestration
-* Worker management
-* Job management
-* Configuration
-* Integration with the C++ core
-
----
-
-### Security
-
-**Scala**
-
-Responsible for the dedicated security layer.
-
-Planned responsibilities:
-
-* Authentication
-* Authorization
-* RBAC
-* Security policies
-* Audit system
-
----
-
-### Database Infrastructure
-
-The project will distinguish between:
-
-1. **FORGE's own database/storage implementation**
-2. **External databases used as supporting infrastructure**
-
-Potential external database technologies:
-
-* PostgreSQL
-* MySQL
-* MongoDB
-
-The specific database used for each component will be decided according to architectural requirements.
-
----
-
-### Development Tools
-
-* IntelliJ IDEA
-* CMake
-* Maven
-* sbt
-* Git
-* Docker
-
----
-
-## 5. Repository Structure
-
-The initial repository is intentionally kept small.
+## Repository Structure
 
 ```text
 FORGE/
-│
-├── README.md
-├── LICENSE
-├── .gitignore
-├── .editorconfig
-│
-├── core/
-│   └── cpp/
-│
-├── backend/
-│   └── java/
-│
-├── security/
-│   └── scala/
-│
-├── database/
-│
-├── docs/
-│   ├── architecture/
-│   ├── design/
-│   ├── protocols/
-│   └── decisions/
-│
-├── tests/
-│
-├── scripts/
-│
-├── config/
-│
-└── deployment/
+├── backend/                 # Java 17 / Spring Boot application, storage internals & Flyway migrations
+├── core/                    # Native C++20 scheduling engine, worker pool & TCP socket server
+├── security/                # Scala security analysis & audit logging microservice
+├── frontend/                # React + TypeScript real-time monitoring & control dashboard
+├── scripts/                 # PowerShell end-to-end verification & health-check scripts
+├── .github/workflows/       # GitHub Actions CI pipeline (Maven, CMake, sbt, npm)
+└── docker-compose.yml       # Full-stack multi-container orchestration
+
 ```
 
-The repository structure will evolve as individual subsystems are implemented.
-
 ---
 
-## 6. Architecture Philosophy
+## Quick Start (Docker Compose)
 
-FORGE follows several principles.
+1. **Clone the repository:**
+```bash
+git clone [https://github.com/Raghav0079/FORGE.git](https://github.com/Raghav0079/FORGE.git)
+cd FORGE
 
-### Build Before Integrate
-
-Core mechanisms should first be implemented and understood independently before being integrated into larger services.
-
-### Own the Core
-
-Where a component is part of the learning and engineering objective, FORGE should implement the underlying mechanism instead of immediately replacing it with an external product.
-
-For example:
-
-```text
-Custom Cache
-      ↓
-not Redis initially
-
-Custom Scheduler
-      ↓
-not an external scheduler
-
-Custom Storage Engine
-      ↓
-not PostgreSQL as the core database
 ```
 
-External technologies may still be used where they provide supporting infrastructure.
 
----
-
-### Measure Everything
-
-The system should eventually measure:
-
-* Throughput
-* Latency
-* CPU utilization
-* Memory utilization
-* Queue depth
-* Scheduling performance
-* Cache hit rate
-* Request rate
-* Error rate
-* Worker utilization
-
----
-
-### Design for Failure
-
-The eventual distributed system should account for:
-
-* Worker failure
-* Network failure
-* Process crashes
-* Database failure
-* Request timeout
-* Job failure
-* Partial system failure
-
----
-
-## 7. Development Roadmap
-
-### Phase 0 — Foundation
-
-* Repository setup
-* IntelliJ IDEA configuration
-* C++/CMake setup
-* Java/Maven setup
-* Scala/sbt setup
-* Git configuration
-* Basic documentation
-
-### Phase 1 — Storage
-
-* Persistent file storage
-* Pages
-* Page manager
-* Basic key-value operations
-
-### Phase 2 — Database Engine
-
-* Buffer pool
-* Indexing
-* B+ Tree
-* Query execution
-* Transactions
-
-### Phase 3 — Concurrency
-
-* Locks
-* Threading
-* Concurrent data structures
-* Transaction concurrency
-
-### Phase 4 — Scheduler
-
-* FCFS
-* SJF
-* Round Robin
-* Priority
-* MLFQ
-* Dynamic scheduling
-
-### Phase 5 — Runtime
-
-* Worker pool
-* Job queue
-* Job lifecycle
-* Retry
-* Timeout
-* Failure handling
-
-### Phase 6 — Infrastructure
-
-* Custom cache
-* Rate limiter
-* Networking
-* Internal protocol
-
-### Phase 7 — Security
-
-* Authentication
-* Authorization
-* RBAC
-* Security policies
-* Audit logging
-
-### Phase 8 — Platform
-
-* Java backend
-* API gateway
-* Service orchestration
-* Database integration
-
-### Phase 9 — Distributed System
-
-* Multiple workers
-* Worker discovery
-* Health checks
-* Load distribution
-* Fault tolerance
-
-### Phase 10 — DevOps
-
-* Docker
-* CI/CD
-* Monitoring
-* Logging
-* Performance testing
-* Deployment
-
----
-
-## 8. Initial Milestone
-
-The first milestone of FORGE is intentionally small.
-
-### FORGE v0.0.1
-
-The C++ core should be able to:
-
-```text
-Create storage
-      ↓
-Write data
-      ↓
-Persist data
-      ↓
-Read data
-      ↓
-Delete data
-```
-
-The initial objective is:
-
-> **Make data survive a process restart.**
-
-No scheduler.
-
-No distributed workers.
-
-No frontend.
-
-No Kubernetes.
-
-No unnecessary infrastructure.
-
-The project will grow from this foundation.
-
----
-
-## 9. Current Status
-
-**Version:** `0.0.1-dev`
-
-**Stage:** Integrated prototype with scheduler, security, cache, storage telemetry, dashboard, and CI components; live multi-container validation remains
-
-**Status:**
-
-* [x] Project concept defined
-* [x] Technology stack selected
-* [x] Initial repository structure defined
-* [x] Native C++20 scheduler core with FCFS, SJF, Priority, Round-Robin, SRTF, MLQ, and MLFQ
-* [x] Java 17 backend and REST services
-* [x] Scala security service with threat analysis, PostgreSQL audit persistence, and protected feeds
-* [x] PostgreSQL schema and Flyway migrations
-* [x] Backend-to-core TCP integration and persisted task execution metrics
-* [x] Automated backend integration and scheduler tests present
-* [x] JWT authentication and role-based authorization
-* [x] Local/Redis cache and local/atomic Redis token-bucket rate limiting
-* [x] Prometheus and scheduler metrics, live algorithm benchmarks, and adaptive scheduling
-* [x] Worker heartbeats, offline detection, and orphan-task recovery
-* [x] LRU buffer pool, task indexes, and database query/transaction telemetry endpoint
-* [x] React/TypeScript dashboard with security, database, worker, and benchmark panels
-* [x] Docker Compose definitions for PostgreSQL, Redis, C++ core, backend, Scala security, and frontend
-* [x] GitHub Actions for Maven, CMake/CTest, Scala, and frontend checks
-
----
-
-## 10. Long-Term Goal
-
-FORGE aims to become a complete, self-built computing platform demonstrating practical understanding of:
-
-```text
-Computer Architecture
-        ↓
-Operating Systems
-        ↓
-Storage Systems
-        ↓
-Database Systems
-        ↓
-Concurrency
-        ↓
-Scheduling
-        ↓
-Networking
-        ↓
-Security
-        ↓
-Distributed Systems
-        ↓
-Backend Engineering
-        ↓
-DevOps
-```
-
-The project is intentionally developed from the lowest-level components upward.
-
-**Start small. Build the core. Measure it. Break it. Fix it. Then scale it.**
-
----
-
-## Local Development with Docker Compose
-
-Set a PostgreSQL password and a Base64-encoded 32-byte JWT signing key, then start the full stack from the repository root:
-
-```powershell
-$env:POSTGRES_PASSWORD = "replace-with-a-strong-local-password"
-$env:FORGE_JWT_SECRET = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
-$env:FORGE_SECURITY_INTERNAL_KEY = [guid]::NewGuid().ToString("N")
+2. **Launch the full stack:**
+```bash
 docker compose up --build -d
+
 ```
 
-The stack includes PostgreSQL, Redis, the C++ scheduler, Spring Boot backend, Scala security service, and Nginx frontend. Open `http://localhost:3000`; the frontend proxies `/api` requests to the backend. PostgreSQL is published on port 5432 by default. Override `FRONTEND_PORT`, `POSTGRES_FORWARD_PORT`, `POSTGRES_USER`, or `POSTGRES_PASSWORD` through environment variables as needed. The backend applies Flyway migrations at startup and configures Redis for distributed caching and rate limiting.
 
-For local checks from PowerShell:
+3. **Access the services:**
+* **Web Dashboard:** `http://localhost:3000`
+* **Spring Boot API:** `http://localhost:8080`
+* **Actuator Health:** `http://localhost:8080/actuator/health`
+* **C++ Core IPC Port:** `localhost:9090`
+
+
+
+---
+
+## Local Development & Running Tests
+
+### 1. Native C++20 Scheduler (`core/`)
 
 ```powershell
-Set-Location backend; .\mvnw.cmd test
-Set-Location ..\core; cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release
-ctest --test-dir build -C Release --output-on-failure
-Set-Location ..\security; sbt test assembly
-Set-Location ..\frontend; npm ci; npm test; npm run build
+cmake -S core -B core/build
+cmake --build core/build --config Release
+ctest --test-dir core/build --output-on-failure
+
+# Start the core engine on port 9090 with 4 worker threads:
+.\core\build\Release\forge_core.exe 9090 4
+
 ```
 
-The `CI` workflow runs Maven tests, CMake build and CTest, Scala tests/assembly, and frontend tests/build on pushes and pull requests. Docker Compose runtime validation requires Docker Desktop to be available.
+### 2. Spring Boot Backend (`backend/`)
 
-## License
+Ensure PostgreSQL is running locally on port `5432` with database `forge_db`:
 
-License to be decided.
+```powershell
+cd backend
+\$env:PGPASSWORD = "your-postgres-password"
+.\mvnw.cmd test
+.\mvnw.cmd spring-boot:run
+
+```
+
+### 3. Scala Security Service (`security/`)
+
+```powershell
+cd security
+sbt test
+sbt run
+
+```
+
+### 4. React Frontend (`frontend/`)
+
+```powershell
+cd frontend
+npm install
+npm test
+npm run build
+npm run dev
+
+```
+
+### 5. End-to-End Pipeline Health Check
+
+```powershell
+\$env:PGPASSWORD = "your-postgres-password"
+powershell -ExecutionPolicy Bypass -File .\scripts\test-system.ps1
+
+```
+
+---
+
+## Key API Endpoints
+
+| Method | Endpoint | Access | Description |
+| --- | --- | --- | --- |
+| `POST` | `/api/auth/register` | Public | Register a new user (`ROLE_USER`)
+
+ |
+| `POST` | `/api/auth/login` | Public | Authenticate and receive JWT access & refresh tokens
+
+ |
+| `POST` | `/api/auth/refresh` | Public | Refresh an expired access token |
+| `POST` | `/api/tasks` | Authenticated | Submit a new task with priority, burst time, and algorithm
+
+ |
+| `POST` | `/api/tasks/{id}/queue` | Operator / Admin | Dispatch a task over TCP to the C++ core engine
+
+ |
+| `GET` | `/api/tasks/{id}` | Authenticated | Retrieve task status and execution timing metrics
+
+ |
+| `POST` | `/api/benchmarks/run` | Operator / Admin | Execute live synthetic workloads across scheduling algorithms
+
+ |
+| `GET` | `/api/metrics/scheduler` | Authenticated | Aggregated waiting time, turnaround time, and throughput
+
+ |
+| `GET` | `/api/metrics/database` | Authenticated | Custom LRU buffer pool hit ratio and index query latency
+
+ |
+| `GET` | `/api/workers` | Operator / Admin | Inspect active worker nodes and heartbeat states
+
+ |
+| `GET` | `/api/users` | Admin | Retrieve registered users
+
+ |
+
+---
+
+## Scheduling Policies Supported
+
+* **FCFS** — First-Come, First-Served
+
+
+* **SJF** — Shortest Job First
+
+
+* **SRTF** — Shortest Remaining Time First (preemptive)
+
+
+* **Priority** — Priority-ordered execution
+
+
+* **Round-Robin** — Time-sliced quantum execution
+
+
+* **MLQ / MLFQ** — Multilevel Queue & Multilevel Feedback Queue with aging
+
+
+* **Adaptive** — Dynamic runtime policy selection based on queue depth, burst duration, and worker load
+
+
+
+```
+
+```
