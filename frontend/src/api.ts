@@ -48,7 +48,9 @@ export type BenchmarkResult = {
   selectedAdaptiveAlgorithm: string | null;
   averageWaitingTimeMs: number;
   averageTurnaroundTimeMs: number;
+  averageResponseTimeMs: number;
   throughputTasksPerSecond: number;
+  workerUtilizationPercent: number;
   totalExecutionTimeMs: number;
 };
 
@@ -201,7 +203,7 @@ export function runBenchmark(): Promise<BenchmarkResponse> {
     body: JSON.stringify({
       taskCount: 12,
       minExecutionTimeMs: 20,
-      maxExecutionTimeMs: 1200,
+      maxExecutionTimeMs: 500,
       seed: Date.now(),
     }),
   });

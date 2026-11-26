@@ -57,6 +57,9 @@ forge:
     host: localhost
     port: 9090
     reconnect-delay-ms: 2000
+    worker-count: ${FORGE_CPP_WORKER_COUNT:4}
+  benchmark:
+    max-total-work-ms: ${FORGE_BENCHMARK_MAX_TOTAL_WORK_MS:30000}
   worker:
     heartbeat:
       # Maximum age (seconds) of a heartbeat before the worker is marked OFFLINE.
