@@ -14,5 +14,6 @@ lazy val root = (project in file("."))
       "org.postgresql" % "postgresql" % "42.7.7",
       "org.scalameta" %% "munit" % "1.1.0" % Test
     ),
+    assembly / mainClass := Some("com.forge.security.Main"),
     Test / fork := true
   )
