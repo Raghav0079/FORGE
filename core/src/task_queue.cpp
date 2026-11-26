@@ -7,6 +7,8 @@ namespace forge {
 
 namespace {
 
+constexpr std::int64_t mlfq_aging_interval_ms = 1'000;
+
 std::string choose_adaptive_algorithm(const std::deque<Task>& tasks) {
     if (tasks.size() >= 8) {
         return "ROUND_ROBIN";
@@ -36,6 +38,35 @@ std::string choose_adaptive_algorithm(const std::deque<Task>& tasks) {
     return "FCFS";
 }
 
+std::string effective_algorithm(const Task& task, const std::deque<Task>& tasks) {
+    if (task.algorithm != "ADAPTIVE") {
+        return task.algorithm;
+    }
+    std::deque<Task> adaptive_tasks;
+    std::copy_if(tasks.begin(), tasks.end(), std::back_inserter(adaptive_tasks),
+        [](const Task& queued) { return queued.algorithm == "ADAPTIVE"; });
+    return choose_adaptive_algorithm(adaptive_tasks);
+}
+
+std::int64_t remaining_time(const Task& task) {
+    return std::max<std::int64_t>(
+        1, task.remaining_time_ms > 0 ? task.remaining_time_ms : task.execution_time_ms);
+}
+
+int multilevel_queue(const Task& task) {
+    if (task.priority >= 7) {
+        return 0;
+    }
+    return task.priority >= 4 ? 1 : 2;
+}
+
+int effective_mlfq_level(const Task& task) {
+    const auto waited = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::steady_clock::now() - task.enqueued_at).count();
+    const auto promotions = std::max<std::int64_t>(0, waited / mlfq_aging_interval_ms);
+    return std::max(0, task.queue_level - static_cast<int>(promotions));
+}
+
 } // namespace
 
 void TaskQueue::push(Task task) {
@@ -58,29 +89,43 @@ std::optional<Task> TaskQueue::wait_and_pop() {
     }
 
     auto selected = tasks_.begin();
-    const auto algorithm = selected->algorithm == "ADAPTIVE"
-        ? choose_adaptive_algorithm(tasks_)
-        : selected->algorithm;
-    if (algorithm == "SJF") {
-        selected = std::min_element(tasks_.begin(), tasks_.end(),
-            [](const Task& left, const Task& right) {
-                return left.execution_time_ms < right.execution_time_ms;
-            });
-    } else if (algorithm == "PRIORITY") {
-        selected = std::max_element(tasks_.begin(), tasks_.end(),
-            [](const Task& left, const Task& right) {
-                return left.priority < right.priority;
-            });
-    } else if (algorithm == "ROUND_ROBIN") {
-        // FIFO selection plus quantum slicing in WorkerManager.
-        selected = tasks_.begin();
-    } else {
-        selected = tasks_.begin(); // FCFS and unsupported future policies.
+    const auto algorithm = effective_algorithm(*selected, tasks_);
+    for (auto candidate = std::next(tasks_.begin()); candidate != tasks_.end(); ++candidate) {
+        if (effective_algorithm(*candidate, tasks_) != algorithm) {
+            continue;
+        }
+        bool better = false;
+        if (algorithm == "SJF") {
+            better = candidate->execution_time_ms < selected->execution_time_ms;
+        } else if (algorithm == "SRTF") {
+            better = remaining_time(*candidate) < remaining_time(*selected);
+        } else if (algorithm == "PRIORITY") {
+            better = candidate->priority > selected->priority;
+        } else if (algorithm == "MULTILEVEL_QUEUE") {
+            better = multilevel_queue(*candidate) < multilevel_queue(*selected);
+        } else if (algorithm == "MULTILEVEL_FEEDBACK_QUEUE") {
+            const int candidate_level = effective_mlfq_level(*candidate);
+            const int selected_level = effective_mlfq_level(*selected);
+            better = candidate_level < selected_level
+                || (candidate_level == selected_level
+                    && candidate->enqueued_at < selected->enqueued_at);
+        }
+        if (better) {
+            selected = candidate;
+        }
     }
 
     Task task = std::move(*selected);
     tasks_.erase(selected);
+    task.algorithm = algorithm;
     return task;
+}
+
+bool TaskQueue::has_shorter_srtf_task(std::int64_t remaining_time_ms) const {
+    std::lock_guard lock(mutex_);
+    return std::any_of(tasks_.begin(), tasks_.end(), [remaining_time_ms](const Task& task) {
+        return task.algorithm == "SRTF" && remaining_time(task) < remaining_time_ms;
+    });
 }
 
 void TaskQueue::stop() {
