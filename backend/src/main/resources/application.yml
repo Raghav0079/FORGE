@@ -60,6 +60,10 @@ forge:
     worker-count: ${FORGE_CPP_WORKER_COUNT:4}
   benchmark:
     max-total-work-ms: ${FORGE_BENCHMARK_MAX_TOTAL_WORK_MS:30000}
+  security:
+    audit:
+      base-url: ${FORGE_SECURITY_AUDIT_BASE_URL:http://localhost:8081}
+      internal-key: ${FORGE_SECURITY_INTERNAL_KEY:local-security-token}
   worker:
     heartbeat:
       # Maximum age (seconds) of a heartbeat before the worker is marked OFFLINE.

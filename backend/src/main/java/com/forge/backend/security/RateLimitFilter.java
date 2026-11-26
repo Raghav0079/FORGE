@@ -16,9 +16,11 @@ import java.io.IOException;
 public class RateLimitFilter extends OncePerRequestFilter {
 
     private final TokenBucketRateLimiter rateLimiter;
+    private final SecurityAuditClient securityAuditClient;
 
-    public RateLimitFilter(TokenBucketRateLimiter rateLimiter) {
+    public RateLimitFilter(TokenBucketRateLimiter rateLimiter, SecurityAuditClient securityAuditClient) {
         this.rateLimiter = rateLimiter;
+        this.securityAuditClient = securityAuditClient;
     }
 
     @Override
@@ -32,6 +34,12 @@ public class RateLimitFilter extends OncePerRequestFilter {
         response.setHeader("X-RateLimit-Remaining", Long.toString(decision.remaining()));
         if (!decision.allowed()) {
             rateLimiter.recordRejection();
+            securityAuditClient.publish(new SecurityAuditEvent(
+                    "RATE_LIMIT_REJECTED",
+                    clientKey(request),
+                    request.getRemoteAddr(),
+                    request.getRequestURI(),
+                    java.util.Map.of("method", request.getMethod())));
             response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
             response.setHeader("Retry-After", Long.toString(decision.retryAfterSeconds()));
             response.setContentType(MediaType.APPLICATION_JSON_VALUE);

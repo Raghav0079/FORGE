@@ -3,6 +3,7 @@ package com.forge.backend.config;
 import com.forge.backend.security.JwtAuthenticationFilter;
 import com.forge.backend.security.RateLimitFilter;
 import com.forge.backend.security.RateLimitProperties;
+import com.forge.backend.security.SecurityAuditClient;
 import com.forge.backend.security.TokenBucketRateLimiter;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -43,7 +44,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             JwtAuthenticationFilter jwtAuthenticationFilter,
-            TokenBucketRateLimiter tokenBucketRateLimiter) throws Exception {
+            TokenBucketRateLimiter tokenBucketRateLimiter,
+            SecurityAuditClient securityAuditClient) throws Exception {
         http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(
@@ -67,7 +69,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/workers/**").authenticated()
                         .anyRequest().authenticated())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
-        http.addFilterAfter(new RateLimitFilter(tokenBucketRateLimiter), JwtAuthenticationFilter.class);
+        http.addFilterAfter(
+                new RateLimitFilter(tokenBucketRateLimiter, securityAuditClient),
+                JwtAuthenticationFilter.class);
         return http.build();
     }
 
