@@ -35,6 +35,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -97,6 +98,7 @@ class Phase5MetricsAndBenchmarkTest {
 
     @Test
     void runsLiveBenchmarkAndAggregatesPersistedExecutionRecords() throws Exception {
+        when(cppSchedulerClient.isConnected()).thenReturn(true);
         doAnswer(invocation -> {
             Task task = invocation.getArgument(0);
             long durationMs = Math.max(1, task.getExecutionTime());

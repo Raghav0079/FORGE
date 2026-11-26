@@ -69,6 +69,7 @@ public class BenchmarkService {
                     "Minimum execution time must not exceed maximum execution time.");
         }
         validateWorkLimit(request);
+        ensureSchedulerConnected();
         List<WorkloadTask> workload = createWorkload(request);
         SchedulingAlgorithm adaptiveChoice = schedulerManager.chooseAdaptiveAlgorithm(
                 workload.stream().map(WorkloadTask::toTask).toList());
@@ -88,6 +89,14 @@ public class BenchmarkService {
                     algorithm, selectedAdaptiveAlgorithm, executions));
         }
         return new BenchmarkResponse(request.seed(), request.taskCount(), results);
+    }
+
+    private void ensureSchedulerConnected() {
+        if (!cppSchedulerClient.isConnected()) {
+            throw new ResponseStatusException(
+                    HttpStatus.SERVICE_UNAVAILABLE,
+                    "The C++ scheduler is unavailable for live benchmarks.");
+        }
     }
 
     private void validateWorkLimit(BenchmarkRequest request) {
