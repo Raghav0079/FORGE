@@ -38,6 +38,9 @@ server:
 # FORGE custom configuration
 # -----------------------------------------------------------------------
 forge:
+  rate-limit:
+    capacity: ${FORGE_RATE_LIMIT_CAPACITY:100}
+    refill-tokens-per-second: ${FORGE_RATE_LIMIT_REFILL_TOKENS_PER_SECOND:10}
   jwt:
     secret: ${FORGE_JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
     expiration-ms: ${FORGE_JWT_EXPIRATION_MS:900000}

@@ -9,16 +9,26 @@ import com.forge.backend.service.WorkerService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.cache.CacheManager;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest
+@AutoConfigureMockMvc
 @ActiveProfiles("test")
+@TestPropertySource(properties = {
+        "forge.rate-limit.capacity=2",
+        "forge.rate-limit.refill-tokens-per-second=0.1"
+})
 class Phase4CacheAndRateLimitTest {
 
     @Autowired
@@ -29,6 +39,9 @@ class Phase4CacheAndRateLimitTest {
 
     @Autowired
     private WorkerService workerService;
+
+    @Autowired
+    private MockMvc mockMvc;
 
     @BeforeEach
     void clearCaches() {
@@ -64,5 +77,21 @@ class Phase4CacheAndRateLimitTest {
 
         workerService.registerWorker(new WorkerCreateDTO("worker-" + UUID.randomUUID()));
         assertEquals(initialWorkerCount + 2, workerService.getAllWorkers().size());
+    }
+
+    @Test
+    void enforcesBurstLimitAndReturnsRateLimitHeaders() throws Exception {
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("X-RateLimit-Limit", "2"))
+                .andExpect(header().string("X-RateLimit-Remaining", "1"));
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("X-RateLimit-Remaining", "0"));
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(header().string("X-RateLimit-Limit", "2"))
+                .andExpect(header().string("X-RateLimit-Remaining", "0"))
+                .andExpect(header().string("Retry-After", "10"));
     }
 }
