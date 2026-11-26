@@ -6,6 +6,7 @@ import com.forge.backend.model.SchedulingAlgorithm;
 import com.forge.backend.model.TaskStatus;
 import com.forge.backend.service.TaskService;
 import com.forge.backend.service.WorkerService;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,6 +43,9 @@ class Phase4CacheAndRateLimitTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private MeterRegistry meterRegistry;
 
     @BeforeEach
     void clearCaches() {
@@ -93,5 +97,8 @@ class Phase4CacheAndRateLimitTest {
                 .andExpect(header().string("X-RateLimit-Limit", "2"))
                 .andExpect(header().string("X-RateLimit-Remaining", "0"))
                 .andExpect(header().string("Retry-After", "10"));
+        org.assertj.core.api.Assertions.assertThat(
+                meterRegistry.get("forge.rate_limit.rejections").counter().count())
+                .isEqualTo(1.0);
     }
 }
