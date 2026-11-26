@@ -58,6 +58,7 @@ public class SecurityConfig {
                         .requestMatchers("/actuator/prometheus").hasRole("ADMIN")
                         .requestMatchers("/api/metrics/**").hasAnyRole("OPERATOR", "ADMIN")
                         .requestMatchers("/api/benchmarks/**").hasAnyRole("OPERATOR", "ADMIN")
+                        .requestMatchers("/api/security/**").hasAnyRole("OPERATOR", "ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/users/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/tasks/*/queue")
