@@ -4,9 +4,12 @@ import com.forge.backend.dto.TaskCreateDTO;
 import com.forge.backend.model.SchedulingAlgorithm;
 import com.forge.backend.model.User;
 import com.forge.backend.security.JwtTokenProvider;
+import com.forge.backend.repository.TaskExecutionRepository;
+import com.forge.backend.repository.TaskRepository;
 import com.forge.backend.repository.UserRepository;
 import com.forge.backend.service.TaskService;
 import com.forge.backend.storage.TaskStorageEngine;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -37,6 +40,19 @@ class DatabaseStorageMetricsTest {
 
     @Autowired
     private TaskStorageEngine taskStorageEngine;
+
+    @Autowired
+    private TaskRepository taskRepository;
+
+    @Autowired
+    private TaskExecutionRepository taskExecutionRepository;
+
+    @BeforeEach
+    void clearStorageState() {
+        taskExecutionRepository.deleteAll();
+        taskRepository.deleteAll();
+        taskStorageEngine.rebuildIndex();
+    }
 
     @Test
     void reportsBufferPoolIndexesQueriesAndTransactions() throws Exception {

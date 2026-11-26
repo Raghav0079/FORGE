@@ -110,6 +110,13 @@ public class TaskStorageEngine {
         return queryIndex.size();
     }
 
+    public synchronized void rebuildIndex() {
+        queryIndex.clear();
+        bufferPool.clear();
+        indexInitialized = false;
+        ensureIndexInitialized();
+    }
+
     public DatabaseQueryStats queryStats() {
         return new DatabaseQueryStats(
                 queryCount.count(),

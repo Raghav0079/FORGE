@@ -62,6 +62,12 @@ public class TaskQueryIndex {
         return tasksById.size();
     }
 
+    public synchronized void clear() {
+        tasksById.clear();
+        tasksByStatus.values().forEach(Map::clear);
+        tasksByPriority.clear();
+    }
+
     private void removeFromIndexes(TaskResponseDTO task) {
         tasksByStatus.get(task.status()).remove(task.id());
         Map<UUID, TaskResponseDTO> priorityBucket = tasksByPriority.get(task.priority());
