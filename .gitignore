@@ -1,3 +1,5 @@
 .metals/
 /model.py
 /train.py
+/frontend/node_modules/
+/frontend/dist/
