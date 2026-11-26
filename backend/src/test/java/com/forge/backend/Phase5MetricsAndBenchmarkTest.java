@@ -124,15 +124,15 @@ class Phase5MetricsAndBenchmarkTest {
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.taskCount").value(8))
-                .andExpect(jsonPath("$.results.length()").value(5))
+                .andExpect(jsonPath("$.results.length()").value(8))
                 .andExpect(jsonPath("$.results[0].averageResponseTimeMs").isNumber())
                 .andExpect(jsonPath("$.results[0].throughputTasksPerSecond").isNumber())
                 .andExpect(jsonPath("$.results[0].workerUtilizationPercent").isNumber())
                 .andExpect(jsonPath("$.results[0].totalExecutionTimeMs").isNumber())
-                .andExpect(jsonPath("$.results[4].algorithm").value("ADAPTIVE"))
-                .andExpect(jsonPath("$.results[4].selectedAdaptiveAlgorithm").value("ROUND_ROBIN"));
-        assertThat(taskExecutionRepository.count()).isEqualTo(40);
-        verify(cppSchedulerClient, times(40)).submitBenchmarkTask(any(Task.class));
+                .andExpect(jsonPath("$.results[7].algorithm").value("ADAPTIVE"))
+                .andExpect(jsonPath("$.results[7].selectedAdaptiveAlgorithm").value("ROUND_ROBIN"));
+        assertThat(taskExecutionRepository.count()).isEqualTo(64);
+        verify(cppSchedulerClient, times(64)).submitBenchmarkTask(any(Task.class));
     }
 
     private Task task(String name, TaskStatus status) {

@@ -2,13 +2,24 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import {
   getSchedulerMetrics,
+  getDatabaseMetrics,
+  getSecurityAlerts,
+  getSecurityAuditLogs,
   getTasks,
   getWorkers,
   queueTask,
   runBenchmark,
   submitTask,
 } from "./api";
-import type { BenchmarkResponse, ForgeTask, ForgeWorker, SchedulerMetrics } from "./api";
+import type {
+  BenchmarkResponse,
+  DatabaseMetrics,
+  ForgeTask,
+  ForgeWorker,
+  SchedulerMetrics,
+  SecurityAlert,
+  SecurityAuditLog,
+} from "./api";
 
 type DashboardProps = {
   role: string;
@@ -39,6 +50,9 @@ export default function Dashboard({ role, onLogout }: DashboardProps) {
   const [tasks, setTasks] = useState<ForgeTask[]>([]);
   const [workers, setWorkers] = useState<ForgeWorker[]>([]);
   const [metrics, setMetrics] = useState(emptyMetrics);
+  const [databaseMetrics, setDatabaseMetrics] = useState<DatabaseMetrics | null>(null);
+  const [securityAlerts, setSecurityAlerts] = useState<SecurityAlert[]>([]);
+  const [auditLogs, setAuditLogs] = useState<SecurityAuditLog[]>([]);
   const [benchmark, setBenchmark] = useState<BenchmarkResponse | null>(null);
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -49,10 +63,13 @@ export default function Dashboard({ role, onLogout }: DashboardProps) {
   const [algorithm, setAlgorithm] = useState("FCFS");
 
   const refresh = useCallback(async () => {
-    const [taskResult, workerResult, metricsResult] = await Promise.allSettled([
+    const [taskResult, workerResult, metricsResult, databaseResult, alertResult, auditResult] = await Promise.allSettled([
       getTasks(),
       getWorkers(),
       getSchedulerMetrics(),
+      getDatabaseMetrics(),
+      getSecurityAlerts(),
+      getSecurityAuditLogs(),
     ]);
     const failures: string[] = [];
     if (taskResult.status === "fulfilled") setTasks(taskResult.value);
@@ -61,6 +78,12 @@ export default function Dashboard({ role, onLogout }: DashboardProps) {
     else failures.push(workerResult.reason instanceof Error ? workerResult.reason.message : "Workers unavailable");
     if (metricsResult.status === "fulfilled") setMetrics(metricsResult.value);
     else failures.push(metricsResult.reason instanceof Error ? metricsResult.reason.message : "Metrics unavailable");
+    if (databaseResult.status === "fulfilled") setDatabaseMetrics(databaseResult.value);
+    else failures.push(databaseResult.reason instanceof Error ? databaseResult.reason.message : "Database metrics unavailable");
+    if (alertResult.status === "fulfilled") setSecurityAlerts(alertResult.value);
+    else failures.push(alertResult.reason instanceof Error ? alertResult.reason.message : "Security alerts unavailable");
+    if (auditResult.status === "fulfilled") setAuditLogs(auditResult.value);
+    else failures.push(auditResult.reason instanceof Error ? auditResult.reason.message : "Audit log unavailable");
     setError(failures.join(" · "));
   }, []);
 
@@ -169,7 +192,7 @@ export default function Dashboard({ role, onLogout }: DashboardProps) {
                 <input aria-label="Priority" className="rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm" max={10} min={1} onChange={(event) => setPriority(Number(event.target.value))} type="number" value={priority} />
                 <input aria-label="Execution time in ms" className="rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm" min={1} onChange={(event) => setExecutionTime(Number(event.target.value))} type="number" value={executionTime} />
                 <select aria-label="Scheduling algorithm" className="rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-sm" onChange={(event) => setAlgorithm(event.target.value)} value={algorithm}>
-                  {["FCFS", "SJF", "PRIORITY", "ROUND_ROBIN", "ADAPTIVE"].map((item) => <option key={item}>{item}</option>)}
+                  {["FCFS", "SJF", "PRIORITY", "ROUND_ROBIN", "SRTF", "MULTILEVEL_QUEUE", "MULTILEVEL_FEEDBACK_QUEUE", "ADAPTIVE"].map((item) => <option key={item}>{item}</option>)}
                 </select>
                 <button className="rounded-md bg-cyan-400 px-3 py-2 text-sm font-semibold text-slate-950 disabled:opacity-50" disabled={busy} type="submit">Submit task</button>
               </form>
@@ -254,6 +277,54 @@ export default function Dashboard({ role, onLogout }: DashboardProps) {
               );
             })}
           </div>}
+        </section>
+
+        <section className="mt-6 grid gap-6 xl:grid-cols-2">
+          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+            <h2 className="font-semibold text-white">Security alerts</h2>
+            <p className="mt-1 text-xs text-slate-500">Threat analysis from the security service</p>
+            <div className="mt-4 space-y-3">
+              {securityAlerts.length === 0 ? <p className="text-sm text-slate-500">No active alerts.</p> : securityAlerts.slice(0, 8).map((alert) => (
+                <article className="rounded-lg bg-slate-950/70 p-3" key={alert.eventId}>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm font-medium text-slate-200">{alert.eventType}</span>
+                    <span className="rounded-full bg-rose-950 px-2 py-1 text-[11px] text-rose-300">{alert.severity}</span>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-500">{alert.actor} · {alert.resource} · {new Date(alert.createdAt).toLocaleString()}</p>
+                  <p className="mt-2 text-xs text-rose-200">{alert.reasons.join(" · ")}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+            <h2 className="font-semibold text-white">Audit log</h2>
+            <p className="mt-1 text-xs text-slate-500">Latest authenticated service events</p>
+            <div className="mt-4 space-y-2">
+              {auditLogs.length === 0 ? <p className="text-sm text-slate-500">No audit entries returned.</p> : auditLogs.slice(0, 8).map((entry) => (
+                <div className="flex items-center justify-between gap-3 rounded-lg bg-slate-950/70 px-3 py-2" key={entry.logId}>
+                  <div>
+                    <p className="text-sm text-slate-200">{entry.action}</p>
+                    <p className="mt-1 text-xs text-slate-500">{entry.actor} · {entry.eventId}</p>
+                  </div>
+                  <time className="shrink-0 text-xs text-slate-500">{new Date(entry.createdAt).toLocaleTimeString()}</time>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section aria-label="Database telemetry" className="mt-6 rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+          <h2 className="font-semibold text-white">Database internals</h2>
+          <p className="mt-1 text-xs text-slate-500">Custom task index, LRU buffer pool, query and transaction telemetry</p>
+          {databaseMetrics ? (
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <MetricCard label="Buffer hit rate" value={`${(databaseMetrics.bufferPool.hitRatio * 100).toFixed(1)}%`} detail={`${databaseMetrics.bufferPool.hits} hits · ${databaseMetrics.bufferPool.misses} misses`} />
+              <MetricCard label="Resident pages" value={`${databaseMetrics.bufferPool.residentPages} / ${databaseMetrics.bufferPool.capacity}`} detail={`${databaseMetrics.bufferPool.evictions} LRU evictions`} />
+              <MetricCard label="Query latency" value={`${databaseMetrics.queries.averageLatencyMs.toFixed(2)} ms`} detail={`${databaseMetrics.queries.queryCount} queries · ${databaseMetrics.queries.queryFailures} failures`} />
+              <MetricCard label="Transactions" value={databaseMetrics.transactions.count} detail={`${databaseMetrics.transactions.failures} failures · ${databaseMetrics.indexedTaskCount} indexed tasks`} />
+            </div>
+          ) : <p className="mt-4 text-sm text-slate-500">Database telemetry unavailable.</p>}
         </section>
       </div>
     </main>

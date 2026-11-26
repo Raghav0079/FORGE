@@ -35,6 +35,9 @@ public class BenchmarkService {
             SchedulingAlgorithm.SJF,
             SchedulingAlgorithm.PRIORITY,
             SchedulingAlgorithm.ROUND_ROBIN,
+            SchedulingAlgorithm.SRTF,
+            SchedulingAlgorithm.MULTILEVEL_QUEUE,
+            SchedulingAlgorithm.MULTILEVEL_FEEDBACK_QUEUE,
             SchedulingAlgorithm.ADAPTIVE
     );
 

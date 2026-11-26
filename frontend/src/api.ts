@@ -60,6 +60,51 @@ export type BenchmarkResponse = {
   results: BenchmarkResult[];
 };
 
+export type DatabaseMetrics = {
+  queries: {
+    queryCount: number;
+    queryFailures: number;
+    averageLatencyMs: number;
+    maxLatencyMs: number;
+  };
+  bufferPool: {
+    capacity: number;
+    residentPages: number;
+    hits: number;
+    misses: number;
+    evictions: number;
+    hitRatio: number;
+  };
+  indexedTaskCount: number;
+  transactions: {
+    count: number;
+    failures: number;
+    averageDurationMs: number;
+    maxDurationMs: number;
+  };
+};
+
+export type SecurityAlert = {
+  eventId: string;
+  eventType: string;
+  actor: string;
+  sourceIp: string;
+  resource: string;
+  severity: string;
+  reasons: string[];
+  details: Record<string, unknown>;
+  createdAt: string;
+};
+
+export type SecurityAuditLog = {
+  logId: string;
+  eventId: string;
+  action: string;
+  actor: string;
+  details: Record<string, unknown>;
+  createdAt: string;
+};
+
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
 const ACCESS_TOKEN_KEY = "forge.accessToken";
 const REFRESH_TOKEN_KEY = "forge.refreshToken";
@@ -177,6 +222,18 @@ export function getSchedulerMetrics(): Promise<SchedulerMetrics> {
   return request("/api/metrics/scheduler");
 }
 
+export function getDatabaseMetrics(): Promise<DatabaseMetrics> {
+  return request("/api/metrics/database");
+}
+
+export function getSecurityAlerts(): Promise<SecurityAlert[]> {
+  return request("/api/security/alerts");
+}
+
+export function getSecurityAuditLogs(): Promise<SecurityAuditLog[]> {
+  return request("/api/security/audit");
+}
+
 export function submitTask(input: {
   name: string;
   priority: number;
@@ -201,9 +258,9 @@ export function runBenchmark(): Promise<BenchmarkResponse> {
   return request("/api/benchmarks/run", {
     method: "POST",
     body: JSON.stringify({
-      taskCount: 12,
+      taskCount: 8,
       minExecutionTimeMs: 20,
-      maxExecutionTimeMs: 500,
+      maxExecutionTimeMs: 250,
       seed: Date.now(),
     }),
   });
