@@ -6,3 +6,7 @@
 /frontend/tsconfig.tsbuildinfo
 
 core/build/
+
+security/target/
+security/project/target/
+security/project/project/

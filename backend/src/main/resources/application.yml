@@ -35,6 +35,9 @@ server:
   port: 8080
 
 management:
+  health:
+    redis:
+      enabled: ${FORGE_REDIS_HEALTH_ENABLED:false}
   endpoints:
     web:
       exposure:
