@@ -31,6 +31,8 @@ jobs:
         run: cmake -S core -B build/core -DCMAKE_BUILD_TYPE=Release
       - name: Build core
         run: cmake --build build/core --parallel
+      - name: Run C++ tests
+        run: ctest --test-dir build/core --output-on-failure
 
   frontend:
     name: Frontend checks
@@ -65,3 +67,14 @@ jobs:
       - name: Run Scala tests and build
         working-directory: security
         run: sbt test assembly
+
+  compose:
+    name: Container configuration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Docker Compose configuration
+        env:
+          POSTGRES_PASSWORD: ci-only-password
+          FORGE_JWT_SECRET: ci-only-jwt-secret
+        run: docker compose config --quiet
