@@ -65,11 +65,7 @@ public class CppSchedulerClient {
 
     public void submit(Task task) {
         synchronized (connectionMonitor) {
-            String message = String.format(
-                    "{\"type\":\"SUBMIT_TASK\",\"task_id\":\"%s\",\"priority\":%d,"
-                            + "\"execution_time_ms\":%d,\"algorithm\":\"%s\",\"quantum_ms\":%d}\n",
-                    task.getId(), task.getPriority(), task.getExecutionTime(),
-                    task.getSchedulingAlgorithm().name(), quantumMs);
+            String message = taskMessage(task);
             try {
                 if (writer != null) {
                     writer.write(message);
@@ -83,6 +79,35 @@ public class CppSchedulerClient {
                         task.getId(), exception);
             }
         }
+    }
+
+    public void submitBenchmarkTask(Task task) {
+        synchronized (connectionMonitor) {
+            if (!isConnected()) {
+                throw new IllegalStateException("C++ scheduler is not connected.");
+            }
+            try {
+                writer.write(taskMessage(task));
+                writer.flush();
+            } catch (IOException exception) {
+                throw new IllegalStateException(
+                        "Could not submit benchmark task [" + task.getId() + "] to the C++ scheduler.",
+                        exception);
+            }
+        }
+    }
+
+    public boolean isConnected() {
+        Socket current = socket;
+        return writer != null && current != null && !current.isClosed();
+    }
+
+    private String taskMessage(Task task) {
+        return String.format(
+                "{\"type\":\"SUBMIT_TASK\",\"task_id\":\"%s\",\"priority\":%d,"
+                        + "\"execution_time_ms\":%d,\"algorithm\":\"%s\",\"quantum_ms\":%d}\n",
+                task.getId(), task.getPriority(), task.getExecutionTime(),
+                task.getSchedulingAlgorithm().name(), quantumMs);
     }
 
     private void connectionLoop() {
