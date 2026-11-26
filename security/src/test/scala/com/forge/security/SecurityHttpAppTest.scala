@@ -58,6 +58,21 @@ final class SecurityHttpAppTest extends FunSuite:
     assertEquals(store.writes, 1)
     assert(store.lastAssessment.exists(_.alert))
 
+  test("returns audit history only to authorized internal services"):
+    val app = new SecurityHttpApp(new MemoryStore, new ThreatAnalyzer(), "internal-secret")
+    val unauthorized = app.httpApp
+      .run(Request[IO](method = Method.GET, uri = Uri.unsafeFromString("/internal/security/audit")))
+      .unsafeRunSync()
+    val authorized = app.httpApp
+      .run(
+        Request[IO](method = Method.GET, uri = Uri.unsafeFromString("/internal/security/audit"))
+          .withHeaders(Headers(Header.Raw(CIString("X-Forge-Internal-Key"), "internal-secret")))
+      )
+      .unsafeRunSync()
+
+    assertEquals(unauthorized.status, Status.Forbidden)
+    assertEquals(authorized.status, Status.Ok)
+
   private final class MemoryStore extends SecurityEventStore:
     var writes: Int = 0
     var lastAssessment: Option[ThreatAssessment] = None
@@ -73,3 +88,4 @@ final class SecurityHttpAppTest extends FunSuite:
       }
 
     override def alerts(): IO[List[SecurityAlert]] = IO.pure(List.empty)
+    override def auditLogs(): IO[List[SecurityAuditLog]] = IO.pure(List.empty)

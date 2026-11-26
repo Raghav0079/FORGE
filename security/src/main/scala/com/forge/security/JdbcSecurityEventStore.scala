@@ -62,6 +62,35 @@ final class JdbcSecurityEventStore(url: String, username: String, password: Stri
       finally connection.close()
     }
 
+  override def auditLogs(): IO[List[SecurityAuditLog]] =
+    IO.blocking {
+      val connection = DriverManager.getConnection(url, username, password)
+      try
+        val statement = connection.prepareStatement(
+          """SELECT id, event_id, action, actor, details, created_at
+            |FROM audit_logs
+            |ORDER BY created_at DESC
+            |LIMIT 200""".stripMargin
+        )
+        try
+          val result = statement.executeQuery()
+          try
+            val rows = List.newBuilder[SecurityAuditLog]
+            while result.next() do
+              rows += SecurityAuditLog(
+                result.getObject("id").toString,
+                result.getObject("event_id").toString,
+                result.getString("action"),
+                result.getString("actor"),
+                parse(result.getString("details")).getOrElse(Json.obj()),
+                result.getTimestamp("created_at").toInstant.toString
+              )
+            rows.result()
+          finally result.close()
+        finally statement.close()
+      finally connection.close()
+    }
+
   private def insertSecurityEvent(
       connection: Connection,
       eventId: UUID,

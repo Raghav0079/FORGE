@@ -30,6 +30,19 @@ final case class SecurityAlert(
 object SecurityAlert:
   given Codec.AsObject[SecurityAlert] = deriveCodec
 
+final case class SecurityAuditLog(
+    logId: String,
+    eventId: String,
+    action: String,
+    actor: String,
+    details: Json,
+    createdAt: String
+)
+
+object SecurityAuditLog:
+  given Codec.AsObject[SecurityAuditLog] = deriveCodec
+
 trait SecurityEventStore:
   def append(event: SecurityEvent, assessment: ThreatAssessment): IO[SecurityEventResult]
   def alerts(): IO[List[SecurityAlert]]
+  def auditLogs(): IO[List[SecurityAuditLog]]

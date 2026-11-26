@@ -20,7 +20,10 @@ final class SecurityHttpApp(
 ):
   private given EntityDecoder[IO, SecurityEvent] = jsonOf[IO, SecurityEvent]
   private given EntityEncoder[IO, SecurityEventResult] = jsonEncoderOf[IO, SecurityEventResult]
-  private given EntityEncoder[IO, List[SecurityAlert]] = jsonEncoderOf[IO, List[SecurityAlert]]
+  private given alertListEncoder: EntityEncoder[IO, List[SecurityAlert]] =
+    jsonEncoderOf[IO, List[SecurityAlert]]
+  private given auditListEncoder: EntityEncoder[IO, List[SecurityAuditLog]] =
+    jsonEncoderOf[IO, List[SecurityAuditLog]]
 
   val httpApp: HttpApp[IO] =
     HttpRoutes.of[IO] {
@@ -40,6 +43,10 @@ final class SecurityHttpApp(
       case request @ GET -> Root / "internal" / "security" / "alerts" =>
         if !authorized(request) then Forbidden()
         else store.alerts().flatMap(Ok(_))
+
+      case request @ GET -> Root / "internal" / "security" / "audit" =>
+        if !authorized(request) then Forbidden()
+        else store.auditLogs().flatMap(Ok(_))
     }.orNotFound
 
   private def authorized(request: Request[IO]): Boolean =
