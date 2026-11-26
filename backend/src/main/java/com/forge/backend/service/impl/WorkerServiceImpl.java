@@ -13,6 +13,8 @@ import com.forge.backend.service.WorkerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -58,6 +60,7 @@ public class WorkerServiceImpl implements WorkerService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "workers", allEntries = true)
     public WorkerResponseDTO registerWorker(WorkerCreateDTO createDTO) {
         Worker worker = Worker.builder()
                 .name(createDTO.name())
@@ -77,6 +80,7 @@ public class WorkerServiceImpl implements WorkerService {
 
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "workers", key = "'all'")
     public List<WorkerResponseDTO> getAllWorkers() {
         return workerRepository.findAll().stream()
                 .map(this::mapToDTO)
@@ -97,6 +101,7 @@ public class WorkerServiceImpl implements WorkerService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "workers", allEntries = true)
     public WorkerResponseDTO heartbeat(UUID workerId) {
         Worker worker = findWorkerOrThrow(workerId);
         worker.setLastHeartbeatAt(LocalDateTime.now());
@@ -112,6 +117,7 @@ public class WorkerServiceImpl implements WorkerService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "workers", allEntries = true)
     public void markBusy(UUID workerId) {
         Worker worker = findWorkerOrThrow(workerId);
         worker.setStatus(WorkerStatus.BUSY);
@@ -121,6 +127,7 @@ public class WorkerServiceImpl implements WorkerService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "workers", allEntries = true)
     public void markIdle(UUID workerId) {
         Worker worker = findWorkerOrThrow(workerId);
         // Do not restore an OFFLINE worker to IDLE; it must send a heartbeat first.
@@ -143,6 +150,7 @@ public class WorkerServiceImpl implements WorkerService {
     @Override
     @Scheduled(fixedDelayString = "${forge.worker.heartbeat.check-interval-ms:60000}")
     @Transactional
+    @CacheEvict(cacheNames = "workers", allEntries = true)
     public void checkAndMarkOfflineWorkers() {
         LocalDateTime threshold = LocalDateTime.now()
                 .minusSeconds(heartbeatTimeoutSeconds);

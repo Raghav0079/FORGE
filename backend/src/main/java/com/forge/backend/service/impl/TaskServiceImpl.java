@@ -16,6 +16,8 @@ import com.forge.backend.service.TaskService;
 import com.forge.backend.service.WorkerService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -88,6 +90,7 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "tasks", key = "#id")
     public TaskResponseDTO getTaskById(UUID id) {
         return taskRepository.findById(id)
                 .map(this::mapToDTO)
@@ -122,6 +125,7 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "tasks", key = "#taskId")
     public TaskResponseDTO queueTask(UUID taskId) {
         Task task = findTaskOrThrow(taskId);
         assertTransitionAllowed(task, TaskStatus.CREATED, TaskStatus.QUEUED);
@@ -134,6 +138,7 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "tasks", key = "#taskId")
     public TaskResponseDTO startTask(UUID taskId, UUID workerId) {
         Task task = findTaskOrThrow(taskId);
         assertTransitionAllowed(task, TaskStatus.QUEUED, TaskStatus.RUNNING);
@@ -165,6 +170,7 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "tasks", key = "#taskId")
     public TaskResponseDTO completeTask(UUID taskId) {
         Task task = findTaskOrThrow(taskId);
         assertTransitionAllowed(task, TaskStatus.RUNNING, TaskStatus.COMPLETED);
@@ -179,6 +185,7 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "tasks", key = "#event.taskId()")
     public TaskResponseDTO completeTaskFromCpp(CppTaskCompletedEvent event) {
         Task task = findTaskOrThrow(event.taskId());
         if (task.getStatus() == TaskStatus.COMPLETED) {
@@ -211,6 +218,7 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "tasks", key = "#taskId")
     public TaskResponseDTO failTask(UUID taskId, String errorMessage) {
         Task task = findTaskOrThrow(taskId);
         assertTransitionAllowed(task, TaskStatus.RUNNING, TaskStatus.FAILED);
@@ -225,6 +233,7 @@ public class TaskServiceImpl implements TaskService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "tasks", key = "#taskId")
     public TaskResponseDTO cancelTask(UUID taskId) {
         Task task = findTaskOrThrow(taskId);
         if (TERMINAL_STATUSES.contains(task.getStatus())) {
