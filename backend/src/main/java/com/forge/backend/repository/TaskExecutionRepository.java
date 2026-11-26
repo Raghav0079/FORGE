@@ -22,6 +22,8 @@ public interface TaskExecutionRepository extends JpaRepository<TaskExecution, UU
 
     List<TaskExecution> findByTaskIdInAndStatus(Collection<UUID> taskIds, TaskStatus status);
 
+    List<TaskExecution> findByWorkerIdAndStatus(UUID workerId, TaskStatus status);
+
     List<TaskExecution> findByStatus(TaskStatus status);
 
     @Query("""

@@ -3,10 +3,13 @@ package com.forge.backend.service.impl;
 import com.forge.backend.dto.WorkerCreateDTO;
 import com.forge.backend.dto.WorkerResponseDTO;
 import com.forge.backend.exception.ResourceNotFoundException;
+import com.forge.backend.integration.CppSchedulerClient;
 import com.forge.backend.model.Task;
+import com.forge.backend.model.TaskExecution;
 import com.forge.backend.model.TaskStatus;
 import com.forge.backend.model.Worker;
 import com.forge.backend.model.WorkerStatus;
+import com.forge.backend.repository.TaskExecutionRepository;
 import com.forge.backend.repository.TaskRepository;
 import com.forge.backend.repository.WorkerRepository;
 import com.forge.backend.service.WorkerService;
@@ -15,10 +18,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
@@ -45,6 +50,8 @@ public class WorkerServiceImpl implements WorkerService {
 
     private final WorkerRepository workerRepository;
     private final TaskRepository taskRepository;
+    private final TaskExecutionRepository taskExecutionRepository;
+    private final CppSchedulerClient cppSchedulerClient;
 
     /**
      * Maximum age of a heartbeat before a worker is considered offline.
@@ -150,7 +157,10 @@ public class WorkerServiceImpl implements WorkerService {
     @Override
     @Scheduled(fixedDelayString = "${forge.worker.heartbeat.check-interval-ms:60000}")
     @Transactional
-    @CacheEvict(cacheNames = "workers", allEntries = true)
+    @Caching(evict = {
+            @CacheEvict(cacheNames = "workers", allEntries = true),
+            @CacheEvict(cacheNames = "tasks", allEntries = true)
+    })
     public void checkAndMarkOfflineWorkers() {
         LocalDateTime threshold = LocalDateTime.now()
                 .minusSeconds(heartbeatTimeoutSeconds);
@@ -172,28 +182,32 @@ public class WorkerServiceImpl implements WorkerService {
             stale.setStatus(WorkerStatus.OFFLINE);
             workerRepository.save(stale);
 
-            // Re-queue orphaned RUNNING tasks so they are not permanently lost.
-            List<Task> orphanedTasks = taskRepository.findByStatus(TaskStatus.RUNNING)
-                    .stream()
-                    .filter(t -> {
-                        // We don't have a direct worker→tasks FK here; re-queue all
-                        // RUNNING tasks when a worker goes OFFLINE. In Phase 2 the
-                        // C++ engine will carry the task→worker mapping precisely.
-                        return true;
-                    })
-                    .toList();
+            List<TaskExecution> orphanedExecutions = taskExecutionRepository
+                    .findByWorkerIdAndStatus(stale.getId(), TaskStatus.RUNNING);
+            for (TaskExecution execution : orphanedExecutions) {
+                Task task = execution.getTask();
+                if (task.getStatus() != TaskStatus.RUNNING) {
+                    continue;
+                }
 
-            // Only re-queue tasks that *this* worker was handling.
-            // Since Task doesn't carry workerId directly, we use TaskExecution.
-            // For now, conservatively re-queue all RUNNING tasks.
-            // TODO (Phase 2): filter by task_executions.worker_id == stale.getId()
-            if (!orphanedTasks.isEmpty()) {
-                log.warn("Re-queuing {} RUNNING task(s) orphaned by offline worker [{}].",
-                        orphanedTasks.size(), stale.getId());
-                orphanedTasks.forEach(t -> {
-                    t.setStatus(TaskStatus.QUEUED);
-                    taskRepository.save(t);
-                });
+                LocalDateTime failedAt = LocalDateTime.now();
+                long durationMs = execution.getStartedAt() == null
+                        ? 0
+                        : Math.max(0, Duration.between(execution.getStartedAt(), failedAt).toMillis());
+                execution.setFinishedAt(failedAt);
+                execution.setDurationMs(durationMs);
+                execution.setTurnaroundTimeMs(
+                        (execution.getWaitingTimeMs() == null ? 0 : execution.getWaitingTimeMs())
+                                + durationMs);
+                execution.setStatus(TaskStatus.FAILED);
+                execution.setErrorMessage("Worker heartbeat timed out; task was re-queued.");
+                taskExecutionRepository.save(execution);
+
+                task.setStatus(TaskStatus.QUEUED);
+                Task queued = taskRepository.save(task);
+                cppSchedulerClient.submit(queued);
+                log.warn("Re-queued orphaned task [{}] from offline worker [{}].",
+                        task.getId(), stale.getId());
             }
         }
     }
