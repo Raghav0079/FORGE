@@ -16,6 +16,7 @@ import com.forge.backend.security.SecurityAuditEvent;
 import com.forge.backend.scheduler.SchedulerManager;
 import com.forge.backend.service.TaskService;
 import com.forge.backend.service.WorkerService;
+import com.forge.backend.storage.TaskStorageEngine;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.CacheEvict;
@@ -67,6 +68,7 @@ public class TaskServiceImpl implements TaskService {
     private final WorkerService workerService;
     private final CppSchedulerClient cppSchedulerClient;
     private final SecurityAuditClient securityAuditClient;
+    private final TaskStorageEngine taskStorageEngine;
 
     // -----------------------------------------------------------------------
     // Submission
@@ -85,7 +87,7 @@ public class TaskServiceImpl implements TaskService {
                 .status(TaskStatus.CREATED)
                 .build();
         // arrivalTime and timestamps are set by @PrePersist
-        Task saved = taskRepository.save(task);
+        Task saved = saveTask(task);
         log.info("Task [{}] '{}' submitted with status CREATED.", saved.getId(), saved.getName());
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String actor = authentication == null || !authentication.isAuthenticated()
@@ -111,15 +113,17 @@ public class TaskServiceImpl implements TaskService {
     @Transactional(readOnly = true)
     @Cacheable(cacheNames = "tasks", key = "#id")
     public TaskResponseDTO getTaskById(UUID id) {
-        return taskRepository.findById(id)
+        return taskStorageEngine.readTask(id, () -> taskRepository.findById(id)
                 .map(this::mapToDTO)
-                .orElseThrow(() -> new ResourceNotFoundException("Task", id));
+                .orElseThrow(() -> new ResourceNotFoundException("Task", id)));
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<TaskResponseDTO> getAllTasks() {
-        return taskRepository.findAll().stream()
+        List<Task> tasks = taskRepository.findAll();
+        taskStorageEngine.indexTasks(tasks);
+        return tasks.stream()
                 .map(this::mapToDTO)
                 .collect(Collectors.toList());
     }
@@ -133,9 +137,7 @@ public class TaskServiceImpl implements TaskService {
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException("Unknown task status: " + status);
         }
-        return taskRepository.findByStatus(taskStatus).stream()
-                .map(this::mapToDTO)
-                .collect(Collectors.toList());
+        return taskStorageEngine.findByStatus(taskStatus);
     }
 
     // -----------------------------------------------------------------------
@@ -149,7 +151,7 @@ public class TaskServiceImpl implements TaskService {
         Task task = findTaskOrThrow(taskId);
         assertTransitionAllowed(task, TaskStatus.CREATED, TaskStatus.QUEUED);
         task.setStatus(TaskStatus.QUEUED);
-        Task saved = taskRepository.save(task);
+        Task saved = saveTask(task);
         log.info("Task [{}] advanced to QUEUED.", taskId);
         cppSchedulerClient.submit(saved);
         return mapToDTO(saved);
@@ -182,7 +184,7 @@ public class TaskServiceImpl implements TaskService {
         workerService.markBusy(workerId);
 
         task.setStatus(TaskStatus.RUNNING);
-        Task saved = taskRepository.save(task);
+        Task saved = saveTask(task);
         log.info("Task [{}] RUNNING on worker [{}]. Waiting time: {}ms.", taskId, workerId, waitingTimeMs);
         return mapToDTO(saved);
     }
@@ -197,7 +199,7 @@ public class TaskServiceImpl implements TaskService {
         closeExecution(task, TaskStatus.COMPLETED, null);
 
         task.setStatus(TaskStatus.COMPLETED);
-        Task saved = taskRepository.save(task);
+        Task saved = saveTask(task);
         log.info("Task [{}] COMPLETED.", taskId);
         return mapToDTO(saved);
     }
@@ -230,7 +232,7 @@ public class TaskServiceImpl implements TaskService {
         taskExecutionRepository.save(execution);
 
         task.setStatus(TaskStatus.COMPLETED);
-        Task saved = taskRepository.save(task);
+        Task saved = saveTask(task);
         log.info("Task [{}] COMPLETED by C++ scheduler.", event.taskId());
         return mapToDTO(saved);
     }
@@ -245,7 +247,7 @@ public class TaskServiceImpl implements TaskService {
         closeExecution(task, TaskStatus.FAILED, errorMessage);
 
         task.setStatus(TaskStatus.FAILED);
-        Task saved = taskRepository.save(task);
+        Task saved = saveTask(task);
         log.warn("Task [{}] FAILED. Reason: {}", taskId, errorMessage);
         return mapToDTO(saved);
     }
@@ -264,7 +266,7 @@ public class TaskServiceImpl implements TaskService {
                     "Send a cancel signal to the C++ engine in Phase 2.");
         }
         task.setStatus(TaskStatus.CANCELLED);
-        Task saved = taskRepository.save(task);
+        Task saved = saveTask(task);
         log.info("Task [{}] CANCELLED from status {}.", taskId, task.getStatus());
         return mapToDTO(saved);
     }
@@ -280,6 +282,7 @@ public class TaskServiceImpl implements TaskService {
                 .orElseThrow(() -> new ResourceNotFoundException("Worker", workerId));
 
         List<Task> queue = taskRepository.findByStatus(TaskStatus.QUEUED);
+        taskStorageEngine.indexTasks(queue);
         return schedulerManager.selectNext(algorithm, queue, worker)
                 .map(this::mapToDTO);
     }
@@ -295,9 +298,10 @@ public class TaskServiceImpl implements TaskService {
         if (!taskRepository.existsById(taskId)) {
             throw new ResourceNotFoundException("Task", taskId);
         }
-        return taskExecutionRepository.findByTaskId(taskId).stream()
-                .map(this::mapExecutionToDTO)
-                .collect(Collectors.toList());
+        return taskStorageEngine.readExecutionHistory(taskId, () ->
+                taskExecutionRepository.findByTaskId(taskId).stream()
+                        .map(this::mapExecutionToDTO)
+                        .collect(Collectors.toList()));
     }
 
     // -----------------------------------------------------------------------
@@ -352,6 +356,12 @@ public class TaskServiceImpl implements TaskService {
     private Task findTaskOrThrow(UUID id) {
         return taskRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Task", id));
+    }
+
+    private Task saveTask(Task task) {
+        Task saved = taskRepository.save(task);
+        taskStorageEngine.indexTask(saved);
+        return saved;
     }
 
     private TaskResponseDTO mapToDTO(Task task) {

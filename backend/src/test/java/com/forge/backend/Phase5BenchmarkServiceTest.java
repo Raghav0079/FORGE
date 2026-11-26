@@ -10,6 +10,10 @@ import com.forge.backend.scheduler.strategy.PriorityScheduler;
 import com.forge.backend.scheduler.strategy.RoundRobinScheduler;
 import com.forge.backend.scheduler.strategy.SJFScheduler;
 import com.forge.backend.service.BenchmarkService;
+import com.forge.backend.storage.BufferPoolManager;
+import com.forge.backend.storage.TaskQueryIndex;
+import com.forge.backend.storage.TaskStorageEngine;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -25,6 +29,7 @@ class Phase5BenchmarkServiceTest {
     private final TaskRepository taskRepository = mock(TaskRepository.class);
     private final TaskExecutionRepository taskExecutionRepository = mock(TaskExecutionRepository.class);
     private final CppSchedulerClient cppSchedulerClient = mock(CppSchedulerClient.class);
+    private final SimpleMeterRegistry meterRegistry = new SimpleMeterRegistry();
     private final BenchmarkService benchmarkService = new BenchmarkService(
             taskRepository,
             taskExecutionRepository,
@@ -34,6 +39,11 @@ class Phase5BenchmarkServiceTest {
                     new SJFScheduler(),
                     new PriorityScheduler(),
                     new RoundRobinScheduler())),
+            new TaskStorageEngine(
+                    taskRepository,
+                    new BufferPoolManager(meterRegistry, 8),
+                    new TaskQueryIndex(),
+                    meterRegistry),
             4,
             30_000);
 

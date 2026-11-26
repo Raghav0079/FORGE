@@ -13,6 +13,7 @@ import com.forge.backend.repository.TaskExecutionRepository;
 import com.forge.backend.repository.TaskRepository;
 import com.forge.backend.repository.WorkerRepository;
 import com.forge.backend.service.WorkerService;
+import com.forge.backend.storage.TaskStorageEngine;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -52,6 +53,7 @@ public class WorkerServiceImpl implements WorkerService {
     private final TaskRepository taskRepository;
     private final TaskExecutionRepository taskExecutionRepository;
     private final CppSchedulerClient cppSchedulerClient;
+    private final TaskStorageEngine taskStorageEngine;
 
     /**
      * Maximum age of a heartbeat before a worker is considered offline.
@@ -205,6 +207,7 @@ public class WorkerServiceImpl implements WorkerService {
 
                 task.setStatus(TaskStatus.QUEUED);
                 Task queued = taskRepository.save(task);
+                taskStorageEngine.indexTask(queued);
                 cppSchedulerClient.submit(queued);
                 log.warn("Re-queued orphaned task [{}] from offline worker [{}].",
                         task.getId(), stale.getId());

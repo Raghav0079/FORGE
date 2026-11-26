@@ -10,6 +10,7 @@ import com.forge.backend.model.WorkerStatus;
 import com.forge.backend.repository.TaskExecutionRepository;
 import com.forge.backend.repository.TaskRepository;
 import com.forge.backend.repository.WorkerRepository;
+import com.forge.backend.storage.TaskStorageEngine;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
@@ -99,7 +100,8 @@ class WorkerFaultRecoveryTest {
             TaskExecutionRepository executions,
             CppSchedulerClient schedulerClient
     ) {
-        WorkerServiceImpl service = new WorkerServiceImpl(workers, tasks, executions, schedulerClient);
+        WorkerServiceImpl service = new WorkerServiceImpl(
+                workers, tasks, executions, schedulerClient, mock(TaskStorageEngine.class));
         ReflectionTestUtils.setField(service, "heartbeatTimeoutSeconds", 120L);
         return service;
     }

@@ -11,6 +11,7 @@ import com.forge.backend.model.TaskStatus;
 import com.forge.backend.repository.TaskExecutionRepository;
 import com.forge.backend.repository.TaskRepository;
 import com.forge.backend.scheduler.SchedulerManager;
+import com.forge.backend.storage.TaskStorageEngine;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -41,6 +42,7 @@ public class BenchmarkService {
     private final TaskExecutionRepository taskExecutionRepository;
     private final CppSchedulerClient cppSchedulerClient;
     private final SchedulerManager schedulerManager;
+    private final TaskStorageEngine taskStorageEngine;
     private final int cppWorkerCount;
     private final long maxTotalWorkMs;
 
@@ -49,6 +51,7 @@ public class BenchmarkService {
             TaskExecutionRepository taskExecutionRepository,
             CppSchedulerClient cppSchedulerClient,
             SchedulerManager schedulerManager,
+            TaskStorageEngine taskStorageEngine,
             @Value("${forge.cpp.worker-count:4}") int cppWorkerCount,
             @Value("${forge.benchmark.max-total-work-ms:30000}") long maxTotalWorkMs
     ) {
@@ -59,6 +62,7 @@ public class BenchmarkService {
         this.taskExecutionRepository = taskExecutionRepository;
         this.cppSchedulerClient = cppSchedulerClient;
         this.schedulerManager = schedulerManager;
+        this.taskStorageEngine = taskStorageEngine;
         this.cppWorkerCount = cppWorkerCount;
         this.maxTotalWorkMs = maxTotalWorkMs;
     }
@@ -83,6 +87,7 @@ public class BenchmarkService {
             SchedulingAlgorithm taskAlgorithm =
                     selectedAdaptiveAlgorithm == null ? algorithm : SchedulingAlgorithm.ADAPTIVE;
             List<Task> savedTasks = taskRepository.saveAll(createTasks(workload, taskAlgorithm));
+            taskStorageEngine.indexTasks(savedTasks);
             submitBatch(savedTasks);
             List<TaskExecution> executions = awaitExecutions(savedTasks, deadlineNanos);
             results.add(aggregate(
