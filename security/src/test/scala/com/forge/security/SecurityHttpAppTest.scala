@@ -15,6 +15,14 @@ import org.http4s.circe.CirceEntityCodec.*
 import org.typelevel.ci.CIString
 
 final class SecurityHttpAppTest extends FunSuite:
+  test("exposes a service health endpoint"):
+    val response = new SecurityHttpApp(new MemoryStore, new ThreatAnalyzer(), "internal-secret")
+      .httpApp
+      .run(Request[IO](method = Method.GET, uri = Uri.unsafeFromString("/health")))
+      .unsafeRunSync()
+
+    assertEquals(response.status, Status.Ok)
+
   test("rejects event writes without the internal service key"):
     val store = new MemoryStore
     val response = new SecurityHttpApp(store, new ThreatAnalyzer(), "internal-secret")

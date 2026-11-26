@@ -24,6 +24,9 @@ final class SecurityHttpApp(
 
   val httpApp: HttpApp[IO] =
     HttpRoutes.of[IO] {
+      case GET -> Root / "health" =>
+        Ok("ok")
+
       case request @ POST -> Root / "internal" / "security" / "events" =>
         if !authorized(request) then Forbidden()
         else

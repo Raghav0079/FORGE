@@ -40,17 +40,43 @@ services:
       FORGE_JWT_SECRET: ${FORGE_JWT_SECRET:?Set FORGE_JWT_SECRET before starting Compose}
       FORGE_CPP_HOST: core
       FORGE_CPP_PORT: 9090
+      FORGE_SECURITY_AUDIT_BASE_URL: http://security:8081
+      FORGE_SECURITY_AUDIT_INTERNAL_KEY: ${FORGE_SECURITY_INTERNAL_KEY:-local-security-token}
       SERVER_FORWARD_HEADERS_STRATEGY: framework
     depends_on:
       postgres:
         condition: service_healthy
       core:
         condition: service_healthy
+      security:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/actuator/health"]
       interval: 15s
       timeout: 5s
       start_period: 45s
+      retries: 5
+    restart: unless-stopped
+
+  security:
+    build:
+      context: .
+      dockerfile: security/Dockerfile
+    environment:
+      SECURITY_HOST: 0.0.0.0
+      SECURITY_PORT: 8081
+      SECURITY_INTERNAL_KEY: ${FORGE_SECURITY_INTERNAL_KEY:-local-security-token}
+      SECURITY_DATABASE_URL: jdbc:postgresql://postgres:5432/forge_db
+      SECURITY_DATABASE_USER: ${POSTGRES_USER:-forge}
+      SECURITY_DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD before starting Compose}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8081/health"]
+      interval: 15s
+      timeout: 5s
+      start_period: 20s
       retries: 5
     restart: unless-stopped
 
