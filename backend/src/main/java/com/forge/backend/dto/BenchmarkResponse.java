@@ -15,7 +15,9 @@ public record BenchmarkResponse(
             SchedulingAlgorithm selectedAdaptiveAlgorithm,
             double averageWaitingTimeMs,
             double averageTurnaroundTimeMs,
+            double averageResponseTimeMs,
             double throughputTasksPerSecond,
+            double workerUtilizationPercent,
             long totalExecutionTimeMs
     ) {}
 }

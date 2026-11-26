@@ -1,7 +1,9 @@
 package com.forge.backend;
 
 import com.forge.backend.dto.BenchmarkRequest;
-import com.forge.backend.model.SchedulingAlgorithm;
+import com.forge.backend.integration.CppSchedulerClient;
+import com.forge.backend.repository.TaskExecutionRepository;
+import com.forge.backend.repository.TaskRepository;
 import com.forge.backend.scheduler.SchedulerManager;
 import com.forge.backend.scheduler.strategy.FCFSScheduler;
 import com.forge.backend.scheduler.strategy.PriorityScheduler;
@@ -13,45 +15,36 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.mock;
 
 class Phase5BenchmarkServiceTest {
 
-    private final BenchmarkService benchmarkService = new BenchmarkService(new SchedulerManager(List.of(
-            new FCFSScheduler(),
-            new SJFScheduler(),
-            new PriorityScheduler(),
-            new RoundRobinScheduler()
-    )));
-
-    @Test
-    void producesDeterministicComparisonsForAllPolicies() {
-        BenchmarkRequest request = new BenchmarkRequest(10, 100, 1000, 1234);
-
-        var firstRun = benchmarkService.run(request);
-        var secondRun = benchmarkService.run(request);
-
-        assertThat(firstRun).isEqualTo(secondRun);
-        assertThat(firstRun.results())
-                .extracting(result -> result.algorithm())
-                .containsExactly(
-                        SchedulingAlgorithm.FCFS,
-                        SchedulingAlgorithm.SJF,
-                        SchedulingAlgorithm.PRIORITY,
-                        SchedulingAlgorithm.ROUND_ROBIN,
-                        SchedulingAlgorithm.ADAPTIVE
-                );
-        assertThat(firstRun.results())
-                .allSatisfy(result -> {
-                    assertThat(result.averageWaitingTimeMs()).isGreaterThanOrEqualTo(0);
-                    assertThat(result.averageTurnaroundTimeMs()).isPositive();
-                    assertThat(result.throughputTasksPerSecond()).isPositive();
-                });
-    }
+    private final BenchmarkService benchmarkService = new BenchmarkService(
+            mock(TaskRepository.class),
+            mock(TaskExecutionRepository.class),
+            mock(CppSchedulerClient.class),
+            new SchedulerManager(List.of(
+                    new FCFSScheduler(),
+                    new SJFScheduler(),
+                    new PriorityScheduler(),
+                    new RoundRobinScheduler())),
+            4,
+            30_000);
 
     @Test
     void rejectsInvalidExecutionTimeRange() {
         BenchmarkRequest invalid = new BenchmarkRequest(2, 1000, 100, 7);
-        org.assertj.core.api.Assertions.assertThatThrownBy(() -> benchmarkService.run(invalid))
+        assertThatThrownBy(() -> benchmarkService.run(invalid))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void rejectsUnboundedLiveWorkloadBeforeDispatch() {
+        BenchmarkRequest tooLarge = new BenchmarkRequest(100, 100, 500, 7);
+
+        assertThatThrownBy(() -> benchmarkService.run(tooLarge))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("total work limit");
     }
 }
