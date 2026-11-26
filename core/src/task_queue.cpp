@@ -29,10 +29,21 @@ std::string choose_adaptive_algorithm(const std::deque<Task>& tasks) {
         max_priority = std::max(max_priority, task.priority);
     }
 
-    if (static_cast<double>(max_execution_time) / min_execution_time >= 4.0) {
+    const double burst_ratio = static_cast<double>(max_execution_time) / min_execution_time;
+    const auto priority_spread = static_cast<std::int64_t>(max_priority) - min_priority;
+    if (burst_ratio >= 8.0) {
+        return "SRTF";
+    }
+    if (priority_spread >= 5 && tasks.size() >= 5) {
+        return "MULTILEVEL_FEEDBACK_QUEUE";
+    }
+    if (priority_spread >= 5 && tasks.size() >= 3) {
+        return "MULTILEVEL_QUEUE";
+    }
+    if (burst_ratio >= 4.0) {
         return "SJF";
     }
-    if (static_cast<std::int64_t>(max_priority) - min_priority >= 5) {
+    if (priority_spread >= 5) {
         return "PRIORITY";
     }
     return "FCFS";

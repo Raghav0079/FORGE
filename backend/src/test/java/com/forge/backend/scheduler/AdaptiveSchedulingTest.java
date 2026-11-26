@@ -41,6 +41,34 @@ class AdaptiveSchedulingTest {
     }
 
     @Test
+    void selectsSrtfForExtremeBurstTimeRatios() {
+        assertThat(scheduler.chooseAdaptiveAlgorithm(List.of(
+                task(0, 5, 100),
+                task(1, 5, 800)
+        ))).isEqualTo(SchedulingAlgorithm.SRTF);
+    }
+
+    @Test
+    void selectsMultilevelQueueForMediumPrioritySpreadAndQueueDepth() {
+        assertThat(scheduler.chooseAdaptiveAlgorithm(List.of(
+                task(0, 1, 100),
+                task(1, 5, 100),
+                task(2, 9, 100)
+        ))).isEqualTo(SchedulingAlgorithm.MULTILEVEL_QUEUE);
+    }
+
+    @Test
+    void selectsFeedbackQueueForLargePriorityDiverseWorkloads() {
+        assertThat(scheduler.chooseAdaptiveAlgorithm(List.of(
+                task(0, 1, 100),
+                task(1, 3, 100),
+                task(2, 5, 100),
+                task(3, 7, 100),
+                task(4, 9, 100)
+        ))).isEqualTo(SchedulingAlgorithm.MULTILEVEL_FEEDBACK_QUEUE);
+    }
+
+    @Test
     void selectsPriorityWhenPrioritySpreadIsHigh() {
         assertThat(scheduler.chooseAdaptiveAlgorithm(List.of(
                 task(0, 1, 100),

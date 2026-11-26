@@ -102,11 +102,22 @@ public class SchedulerManager {
                 .orElse(1L);
         int minPriority = queue.stream().mapToInt(Task::getPriority).min().orElse(5);
         int maxPriority = queue.stream().mapToInt(Task::getPriority).max().orElse(5);
+        double burstRatio = (double) maxExecutionTime / minExecutionTime;
+        long prioritySpread = (long) maxPriority - minPriority;
 
-        if ((double) maxExecutionTime / minExecutionTime >= 4.0) {
+        if (burstRatio >= 8.0) {
+            return SchedulingAlgorithm.SRTF;
+        }
+        if (prioritySpread >= 5 && queue.size() >= 5) {
+            return SchedulingAlgorithm.MULTILEVEL_FEEDBACK_QUEUE;
+        }
+        if (prioritySpread >= 5 && queue.size() >= 3) {
+            return SchedulingAlgorithm.MULTILEVEL_QUEUE;
+        }
+        if (burstRatio >= 4.0) {
             return SchedulingAlgorithm.SJF;
         }
-        if ((long) maxPriority - minPriority >= 5) {
+        if (prioritySpread >= 5) {
             return SchedulingAlgorithm.PRIORITY;
         }
         return SchedulingAlgorithm.FCFS;

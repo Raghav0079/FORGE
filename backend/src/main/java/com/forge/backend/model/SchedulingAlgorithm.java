@@ -8,6 +8,7 @@ package com.forge.backend.model;
 public enum SchedulingAlgorithm {
     FCFS,
     SJF,
+    SRTF,
     ROUND_ROBIN,
     PRIORITY,
     MULTILEVEL_QUEUE,
